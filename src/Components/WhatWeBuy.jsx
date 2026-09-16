@@ -1,11 +1,13 @@
+
 import React from "react";
-import { Box, Card, CardContent, Container, Typography } from "@mui/material";
+import { Box, CardContent, Container, Typography } from "@mui/material";
 import VerifiedUserIcon from "@mui/icons-material/VerifiedUser";
 import SecurityIcon from "@mui/icons-material/Security";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import SpeedIcon from "@mui/icons-material/Speed";
 import { motion } from "framer-motion";
 
+// ==================== CATEGORY DATA ====================
 const categories = [
   { title: "Laptops", description: "Broken screens, not powering on, water damage, etc.", image: "/images/whatwhy/laptop.png" },
   { title: "Desktop Computers", description: "Old or faulty desktops, missing parts, not working, etc.", image: "/images/whatwhy/desktop.png" },
@@ -17,6 +19,7 @@ const categories = [
   { title: "Other Electronics", description: "UPS, projectors, networking devices, and more.", image: "/images/whatwhy/others.png" },
 ];
 
+// ==================== BENEFITS DATA ====================
 const benefits = [
   { title: "Verified Process", text: "Simple and transparent selling process from start to finish.", icon: <VerifiedUserIcon /> },
   { title: "Safe & Secure", text: "Your device and personal information are handled securely.", icon: <SecurityIcon /> },
@@ -24,6 +27,7 @@ const benefits = [
   { title: "Quick Payment", text: "Fast evaluation and quick payment after confirmation.", icon: <SpeedIcon /> },
 ];
 
+// ==================== ANIMATION ====================
 const fadeUp = {
   hidden: { opacity: 0, y: 35 },
   visible: {
@@ -36,7 +40,8 @@ const fadeUp = {
 const WhatWeBuy = () => {
   return (
     <Box sx={{ width: "100%", overflow: "hidden" }}>
-      {/* HERO */}
+
+      {/* ==================== HERO SECTION ==================== */}
       <Box
         component={motion.div}
         initial="hidden"
@@ -44,45 +49,55 @@ const WhatWeBuy = () => {
         viewport={{ once: true, amount: 0.25 }}
         sx={{
           width: "100%",
-          minHeight: { xs: 180, sm: 220, md: 260 },
+          minHeight: { xs: 210, sm: 250, md: 300, lg: 330 },
           background: "#eaf5fc",
           position: "relative",
           overflow: "hidden",
           display: "flex",
           alignItems: "center",
-          px: { xs: 2.5, sm: 4, md: 9 },
+          px: { xs: 2.5, sm: 4, md: 7, lg: 9 },
           py: { xs: 3, sm: 4, md: 5 },
         }}
       >
-        {/* LEFT CONTENT */}
         <motion.div variants={fadeUp} style={{ width: "100%" }}>
           <Box
             sx={{
-              width: { xs: "55%", sm: "52%", md: "50%" },
+              width: { xs: "57%", sm: "54%", md: "52%", lg: "50%" },
               position: "relative",
               zIndex: 3,
-              pr: { xs: 2, sm: 4, md: 7 },
+              pr: { xs: 2, sm: 4, md: 5, lg: 7 },
             }}
           >
             <Typography
               sx={{
-                fontSize: { xs: "8px", sm: "11px", md: "13px" },
+                fontSize: { xs: "12px", sm: "11px", md: "12px", lg: "13px" },
                 fontWeight: 700,
                 letterSpacing: "1px",
                 color: "#32668e",
-                mb: { xs: 0.7, sm: 1, md: 1.2 },
+                mb: { xs: 1.2, sm: 1.8, md: 1.5 },
               }}
             >
               OUR CATEGORIES
             </Typography>
 
             <Typography
+              component="h1"
               sx={{
-                fontSize: { xs: "28px", sm: "40px", md: "52px" },
-                lineHeight: 1,
+                fontSize: {
+                  xs: "41px",
+                  sm: "50px",
+                  md: "59px",
+                  lg: "65px",
+                },
+                lineHeight: 0.98,
                 fontWeight: 800,
+                letterSpacing: {
+                  xs: "-2px",
+                  sm: "-2.5px",
+                  md: "-3px",
+                },
                 color: "#102f57",
-                mb: { xs: 1.2, sm: 1.5, md: 1.8 },
+                mb: { xs: 1.8, sm: 2.8, md: 2.2 },
                 whiteSpace: "nowrap",
               }}
             >
@@ -92,20 +107,28 @@ const WhatWeBuy = () => {
             <Typography
               sx={{
                 width: "100%",
-                maxWidth: { xs: "280px", sm: "430px", md: "500px" },
-                fontSize: { xs: "8px", sm: "11px", md: "13px" },
-                lineHeight: 1.5,
+                maxWidth: {
+                  xs: "100%",
+                  sm: "500px",
+                  md: "560px",
+                  lg: "590px",
+                },
+                fontSize: {
+                  xs: "14px",
+                  sm: "13px",
+                  md: "14px",
+                  lg: "15px",
+                },
+                lineHeight: 1.55,
                 color: "#263f58",
                 fontWeight: 500,
               }}
             >
-              We purchase damaged, broken, and non-working electronic
-              devices in any condition. If it's electronic, it all has value.
+              We purchase damaged, broken, and non-working electronic devices in any condition. If it's electronic, it all has value.
             </Typography>
           </Box>
         </motion.div>
 
-        {/* HERO IMAGE */}
         <motion.div
           initial={{ opacity: 0, x: 70, scale: 0.95 }}
           whileInView={{ opacity: 1, x: 0, scale: 1 }}
@@ -113,8 +136,8 @@ const WhatWeBuy = () => {
           transition={{ duration: 0.9, delay: 0.2 }}
           style={{
             position: "absolute",
-            width: "36%",
-            right: "17%",
+            width: "38%",
+            right: "16%",
             bottom: 0,
             zIndex: 1,
           }}
@@ -132,7 +155,6 @@ const WhatWeBuy = () => {
           />
         </motion.div>
 
-        {/* RIGHT TEXT */}
         <motion.div
           initial={{ opacity: 0, y: -25, rotate: -8 }}
           whileInView={{ opacity: 1, y: 0, rotate: -5 }}
@@ -140,11 +162,11 @@ const WhatWeBuy = () => {
           transition={{ duration: 0.7, delay: 0.55 }}
           style={{
             position: "absolute",
-            right: "13%",
-            top: "30%",
+            right: "12%",
+            top: "28%",
             zIndex: 5,
-            width: "15%",
-            maxWidth: "160px",
+            width: "16%",
+            maxWidth: "190px",
           }}
         >
           <Typography
@@ -153,9 +175,18 @@ const WhatWeBuy = () => {
               fontWeight: 800,
               fontStyle: "italic",
               color: "#102f57",
-              fontSize: { xs: "10px", sm: "15px", md: "21px" },
+              fontSize: {
+                xs: "13px",
+                sm: "13px",
+                md: "15px",
+                lg: "16px",
+              },
               lineHeight: 1.12,
-              letterSpacing: { xs: "0.2px", sm: "0.4px", md: "0.7px" },
+              letterSpacing: {
+                xs: "0.3px",
+                sm: "0.4px",
+                md: "0.6px",
+              },
               textAlign: "center",
               transform: "rotate(-5deg)",
               textShadow: "1px 1px 0 rgba(255,255,255,.9), 2px 3px 6px rgba(16,47,87,.18)",
@@ -169,7 +200,7 @@ const WhatWeBuy = () => {
                 left: "10%",
                 right: "10%",
                 bottom: "-6px",
-                height: { xs: "2px", sm: "3px", md: "4px" },
+                height: { xs: "2px", sm: "2px", md: "3px" },
                 background: "#32668e",
                 borderRadius: "50%",
                 transform: "rotate(-2deg)",
@@ -196,12 +227,12 @@ const WhatWeBuy = () => {
         </motion.div>
       </Box>
 
-      {/* CATEGORY CARDS */}
+      {/* ==================== CATEGORIES SECTION ==================== */}
       <Box
         sx={{
           width: "100%",
           backgroundColor: "#f5faff",
-          py: { xs: 2.5, sm: 3, md: 4 },
+          py: { xs: 4, sm: 5, md: 6, lg: 7 },
           px: { xs: "12px", sm: "25px", md: "45px", lg: "70px" },
           boxSizing: "border-box",
         }}
@@ -219,7 +250,7 @@ const WhatWeBuy = () => {
               sm: "repeat(2, minmax(0, 1fr))",
               md: "repeat(4, minmax(0, 1fr))",
             },
-            gap: { xs: "10px", sm: "15px", md: "20px" },
+            gap: { xs: "12px", sm: "17px", md: "22px", lg: "25px" },
             boxSizing: "border-box",
           }}
         >
@@ -228,11 +259,7 @@ const WhatWeBuy = () => {
               key={index}
               component={motion.div}
               initial={{ opacity: 0, y: 35, scale: 0.96 }}
-              whileInView={{
-                opacity: 1,
-                y: 0,
-                scale: 1,
-              }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{
                 duration: 0.55,
@@ -246,11 +273,11 @@ const WhatWeBuy = () => {
               }}
               sx={{
                 width: "100%",
-                height: { xs: "190px", sm: "215px", md: "245px" },
+                height: { xs: "220px", sm: "245px", md: "275px", lg: "290px" },
                 minWidth: 0,
                 display: "flex",
                 flexDirection: "column",
-                borderRadius: "10px",
+                borderRadius: { xs: "12px", md: "14px" },
                 backgroundColor: "#fff",
                 border: "1px solid #e5edf4",
                 boxShadow: "0 2px 8px rgba(0,0,0,.05)",
@@ -260,16 +287,28 @@ const WhatWeBuy = () => {
                 transition: "box-shadow .3s ease",
                 "&:hover": {
                   boxShadow: "0 12px 28px rgba(8,103,232,.13)",
-                  "& .category-image": { transform: "scale(1.07)" },
+                  "& .category-image": {
+                    transform: "scale(1.07)",
+                  },
                 },
               }}
             >
-              {/* IMAGE */}
+              {/* ==================== CATEGORY IMAGE ==================== */}
               <Box
                 sx={{
                   width: "100%",
-                  height: { xs: "110px", sm: "125px", md: "145px" },
-                  minHeight: { xs: "110px", sm: "125px", md: "145px" },
+                  height: {
+                    xs: "120px",
+                    sm: "140px",
+                    md: "160px",
+                    lg: "170px",
+                  },
+                  minHeight: {
+                    xs: "120px",
+                    sm: "140px",
+                    md: "160px",
+                    lg: "170px",
+                  },
                   flexShrink: 0,
                   display: "flex",
                   alignItems: "center",
@@ -297,23 +336,28 @@ const WhatWeBuy = () => {
                 />
               </Box>
 
-              {/* CONTENT */}
+              {/* ==================== CATEGORY CONTENT ==================== */}
               <CardContent
                 sx={{
                   flex: 1,
                   width: "100%",
-                  p: { xs: 1, sm: 1.3, md: 1.5 },
+                  p: { xs: 1.5, sm: 1.8, md: 2, lg: 2.2 },
                   boxSizing: "border-box",
                   overflow: "hidden",
                 }}
               >
                 <Typography
                   sx={{
-                    fontSize: { xs: "9px", sm: "11px", md: "13px" },
-                    fontWeight: 700,
+                    fontSize: {
+                      xs: "16px",
+                      sm: "16px",
+                      md: "18px",
+                      lg: "20px",
+                    },
+                    fontWeight: 800,
                     color: "#182b3e",
                     lineHeight: 1.3,
-                    mb: 0.5,
+                    mb: 0.8,
                   }}
                 >
                   {item.title}
@@ -321,9 +365,14 @@ const WhatWeBuy = () => {
 
                 <Typography
                   sx={{
-                    fontSize: { xs: "6.5px", sm: "8px", md: "9px" },
+                    fontSize: {
+                      xs: "12px",
+                      sm: "12px",
+                      md: "13px",
+                      lg: "14px",
+                    },
                     color: "#61758a",
-                    lineHeight: 1.4,
+                    lineHeight: 1.5,
                     display: "-webkit-box",
                     WebkitLineClamp: 3,
                     WebkitBoxOrient: "vertical",
@@ -338,11 +387,11 @@ const WhatWeBuy = () => {
         </Box>
       </Box>
 
-      {/* WHY CHOOSE US */}
+      {/* ==================== WHY CHOOSE US SECTION ==================== */}
       <Box
         sx={{
           width: "100%",
-          py: { xs: 6, sm: 8, md: 10 },
+          py: { xs: 6, sm: 8, md: 10, lg: 12 },
           backgroundColor: "#eef8ff",
         }}
       >
@@ -353,6 +402,7 @@ const WhatWeBuy = () => {
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.7 }}
           >
+            {/* ==================== WHY CHOOSE US HEADER ==================== */}
             <Box
               sx={{
                 textAlign: "center",
@@ -361,7 +411,12 @@ const WhatWeBuy = () => {
             >
               <Typography
                 sx={{
-                  fontSize: { xs: "9px", sm: "10px", md: "11px" },
+                  fontSize: {
+                    xs: "14px",
+                    sm: "13px",
+                    md: "14px",
+                    lg: "15px",
+                  },
                   fontWeight: 800,
                   letterSpacing: "1px",
                   color: "#0867e8",
@@ -374,10 +429,21 @@ const WhatWeBuy = () => {
               <Typography
                 component="h2"
                 sx={{
-                  fontSize: { xs: "28px", sm: "36px", md: "44px" },
+                  fontSize: {
+                    xs: "34px",
+                    sm: "39px",
+                    md: "45px",
+                    lg: "55px",
+                  },
                   fontWeight: 800,
+                  lineHeight: 0.98,
+                  letterSpacing: {
+                    xs: "-2px",
+                    sm: "-2.5px",
+                    md: "-3px",
+                  },
                   color: "#102542",
-                  mb: 1,
+                  mb: { xs: 1.8, sm: 2.8, md: 2.2 },
                 }}
               >
                 Why Sell To Us?
@@ -385,20 +451,29 @@ const WhatWeBuy = () => {
 
               <Typography
                 sx={{
-                  maxWidth: "600px",
+                  maxWidth: {
+                    xs: "100%",
+                    sm: "550px",
+                    md: "620px",
+                    lg: "650px",
+                  },
                   mx: "auto",
-                  fontSize: { xs: "10px", sm: "11px", md: "13px" },
-                  lineHeight: 1.7,
+                  fontSize: {
+                    xs: "16px",
+                    sm: "15px",
+                    md: "16px",
+                    lg: "17px",
+                  },
+                  lineHeight: 1.6,
                   color: "#60758a",
                 }}
               >
-                We make selling your old electronics simple, secure, and
-                rewarding.
+                We make selling your old electronics simple, secure, and rewarding.
               </Typography>
             </Box>
           </motion.div>
 
-          {/* BENEFITS */}
+          {/* ==================== BENEFITS GRID ==================== */}
           <Box
             sx={{
               display: "grid",
@@ -407,7 +482,7 @@ const WhatWeBuy = () => {
                 sm: "repeat(2, 1fr)",
                 md: "repeat(4, 1fr)",
               },
-              gap: { xs: 2, sm: 3, md: 3 },
+              gap: { xs: 2, sm: 3, md: 3.5 },
             }}
           >
             {benefits.map((benefit, index) => (
@@ -438,14 +513,15 @@ const WhatWeBuy = () => {
                   },
                 }}
               >
+                {/* ==================== BENEFIT ICON ==================== */}
                 <motion.div
                   whileHover={{ rotate: 8, scale: 1.1 }}
                   transition={{ duration: 0.25 }}
                 >
                   <Box
                     sx={{
-                      width: { xs: 48, sm: 52, md: 56 },
-                      height: { xs: 48, sm: 52, md: 56 },
+                      width: { xs: 55, sm: 60, md: 65, lg: 70 },
+                      height: { xs: 55, sm: 60, md: 65, lg: 70 },
                       mx: "auto",
                       mb: 2,
                       borderRadius: "50%",
@@ -455,7 +531,12 @@ const WhatWeBuy = () => {
                       alignItems: "center",
                       justifyContent: "center",
                       "& svg": {
-                        fontSize: { xs: 23, sm: 25, md: 27 },
+                        fontSize: {
+                          xs: 27,
+                          sm: 29,
+                          md: 31,
+                          lg: 33,
+                        },
                       },
                     }}
                   >
@@ -463,9 +544,15 @@ const WhatWeBuy = () => {
                   </Box>
                 </motion.div>
 
+                {/* ==================== BENEFIT TITLE ==================== */}
                 <Typography
                   sx={{
-                    fontSize: { xs: "14px", sm: "15px", md: "16px" },
+                    fontSize: {
+                      xs: "20px",
+                      sm: "19px",
+                      md: "21px",
+                      lg: "23px",
+                    },
                     fontWeight: 800,
                     color: "#102542",
                     mb: 1,
@@ -474,9 +561,15 @@ const WhatWeBuy = () => {
                   {benefit.title}
                 </Typography>
 
+                {/* ==================== BENEFIT DESCRIPTION ==================== */}
                 <Typography
                   sx={{
-                    fontSize: { xs: "9px", sm: "10px", md: "11px" },
+                    fontSize: {
+                      xs: "14px",
+                      sm: "15px",
+                      md: "16px",
+                      lg: "16px",
+                    },
                     lineHeight: 1.6,
                     color: "#60758a",
                   }}

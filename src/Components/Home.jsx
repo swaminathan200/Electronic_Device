@@ -82,7 +82,12 @@ const Home = () => {
           animate="visible"
           sx={{
             width: "100%",
-            minHeight: { xs: "620px", sm: "430px", md: "360px", lg: "400px" },
+            minHeight: {
+              xs: "500px",
+              sm: "430px",
+              md: "360px",
+              lg: "400px",
+            },
             backgroundColor: "#eef8ff",
             position: "relative",
             overflow: "hidden",
@@ -96,7 +101,7 @@ const Home = () => {
             <Box
               sx={{
                 minHeight: {
-                  xs: "620px",
+                  xs: "500px",
                   sm: "430px",
                   md: "360px",
                   lg: "400px",
@@ -116,18 +121,18 @@ const Home = () => {
                   zIndex: 5,
                   pl: { xs: 2.5, sm: 4, md: 6, lg: 10 },
                   pr: { xs: 2.5, sm: 2, md: 2, lg: 0 },
-                  pt: { xs: 5, sm: 0 },
+                  pt: { xs: 2, sm: 0 },
                   boxSizing: "border-box",
                 }}
               >
                 <motion.div variants={fadeUp}>
                   <Typography
                     sx={{
-                      fontSize: { xs: "10px", sm: "11px", md: "12px" },
+                      fontSize: { xs: "12px", sm: "11px", md: "12px" },
                       fontWeight: 700,
                       color: "#3d6c8e",
                       letterSpacing: "1px",
-                      mb: { xs: 1.5, sm: 1.8 },
+                      mb: { xs: 1.2, sm: 1.8 },
                       whiteSpace: "nowrap",
                     }}
                   >
@@ -140,7 +145,7 @@ const Home = () => {
                     component="h1"
                     sx={{
                       fontSize: {
-                        xs: "39px",
+                        xs: "41px",
                         sm: "50px",
                         md: "59px",
                         lg: "65px",
@@ -165,7 +170,7 @@ const Home = () => {
                     component="h2"
                     sx={{
                       fontSize: {
-                        xs: "39px",
+                        xs: "41px",
                         sm: "50px",
                         md: "59px",
                         lg: "65px",
@@ -178,7 +183,7 @@ const Home = () => {
                         md: "-3px",
                       },
                       color: "#0867e8",
-                      mb: { xs: 2.2, sm: 2.8 },
+                      mb: { xs: 1.8, sm: 2.8 },
                       whiteSpace: "nowrap",
                     }}
                   >
@@ -190,12 +195,12 @@ const Home = () => {
                   <Typography
                     sx={{
                       fontSize: {
-                        xs: "12px",
+                        xs: "14px",
                         sm: "13px",
                         md: "14px",
                         lg: "15px",
                       },
-                      lineHeight: 1.6,
+                      lineHeight: 1.55,
                       color: "#50677d",
                       maxWidth: {
                         xs: "100%",
@@ -203,7 +208,7 @@ const Home = () => {
                         md: "560px",
                         lg: "590px",
                       },
-                      mb: { xs: 2.5, sm: 3 },
+                      mb: { xs: 0, sm: 3 },
                     }}
                   >
                     We buy damaged, broken and non-working electronic devices
@@ -212,7 +217,11 @@ const Home = () => {
                   </Typography>
                 </motion.div>
 
-                <motion.div variants={stagger} initial="hidden" animate="visible">
+                <motion.div
+                  variants={stagger}
+                  initial="hidden"
+                  animate="visible"
+                >
                   <Box
                     sx={{
                       display: "flex",
@@ -239,8 +248,8 @@ const Home = () => {
                         >
                           <Box
                             sx={{
-                              width: { xs: 28, md: 30 },
-                              height: { xs: 28, md: 30 },
+                              width: { xs: 30, md: 30 },
+                              height: { xs: 30, md: 30 },
                               borderRadius: "50%",
                               backgroundColor: "#e2f3ff",
                               display: "flex",
@@ -249,7 +258,7 @@ const Home = () => {
                               color: "#0874ca",
                               flexShrink: 0,
                               "& svg": {
-                                fontSize: { xs: 16, md: 17 },
+                                fontSize: { xs: 17, md: 17 },
                               },
                             }}
                           >
@@ -259,7 +268,7 @@ const Home = () => {
                           <Typography
                             sx={{
                               fontSize: {
-                                xs: "10px",
+                                xs: "12px",
                                 sm: "11px",
                                 md: "12px",
                               },
@@ -470,8 +479,8 @@ const Home = () => {
                     >
                       <Box
                         sx={{
-                          width: { xs: 32, sm: 34, md: 38 },
-                          height: { xs: 32, sm: 34, md: 38 },
+                          width: { xs: 34, sm: 34, md: 38 },
+                          height: { xs: 34, sm: 34, md: 38 },
                           borderRadius: "50%",
                           backgroundColor: "#e1f1ff",
                           display: "flex",
@@ -480,7 +489,7 @@ const Home = () => {
                           color: "#0867e8",
                           flexShrink: 0,
                           "& svg": {
-                            fontSize: { xs: 17, sm: 18, md: 20 },
+                            fontSize: { xs: 18, sm: 18, md: 20 },
                           },
                         }}
                       >
@@ -491,7 +500,7 @@ const Home = () => {
                         <Typography
                           sx={{
                             fontSize: {
-                              xs: "16px",
+                              xs: "18px",
                               sm: "18px",
                               md: "21px",
                             },
@@ -506,7 +515,7 @@ const Home = () => {
                         <Typography
                           sx={{
                             fontSize: {
-                              xs: "7px",
+                              xs: "10px",
                               sm: "8px",
                               md: "9px",
                             },
@@ -554,7 +563,7 @@ const Home = () => {
                   sx={{
                     textAlign: "center",
                     fontSize: {
-                      xs: "19px",
+                      xs: "21px",
                       sm: "23px",
                       md: "26px",
                     },
@@ -639,8 +648,7 @@ const Home = () => {
                       transition: "all 0.3s ease",
                       "&:hover": {
                         borderColor: "#b5dcf5",
-                        boxShadow:
-                          "0 14px 30px rgba(8,103,232,0.14)",
+                        boxShadow: "0 14px 30px rgba(8,103,232,0.14)",
                         background: `
                           linear-gradient(
                             145deg,
@@ -691,7 +699,7 @@ const Home = () => {
                     <Typography
                       sx={{
                         fontSize: {
-                          xs: "9px",
+                          xs: "11px",
                           sm: "10px",
                           md: "11px",
                         },

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 import {
   Box,
   Container,
@@ -151,6 +152,7 @@ export default function HowItWorks() {
   const handleChange = (panel) => (_, isExpanded) => {
     setExpanded(isExpanded ? panel : false);
   };
+  const navigate = useNavigate();
 
   return (
     <ThemeProvider theme={theme}>
@@ -672,6 +674,7 @@ export default function HowItWorks() {
                 variant="contained"
                 whileHover={{ scale: 1.06, y: -3 }}
                 whileTap={{ scale: 0.96 }}
+                onClick={() => navigate("/contact")}
                 sx={{
                   mt: 3.5,
                   px: { xs: 3.5, md: 4.5 },
@@ -682,7 +685,9 @@ export default function HowItWorks() {
                   fontWeight: 800,
                   textTransform: "none",
                   fontSize: "0.95rem",
-                  "&:hover": { background: "#f1f6ff" },
+                  "&:hover": {
+                    background: "#f1f6ff",
+                  },
                 }}
               >
                 Contact Us →

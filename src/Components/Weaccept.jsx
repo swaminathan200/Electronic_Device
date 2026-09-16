@@ -18,6 +18,7 @@ import PublicIcon from "@mui/icons-material/Public";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import VerifiedUserIcon from "@mui/icons-material/VerifiedUser";
 import GroupsIcon from "@mui/icons-material/Groups";
+import { useNavigate } from "react-router-dom";
 const BLUE = "#0867e8";
 const fadeUp = {
   hidden: { opacity: 0, y: 35 },
@@ -132,6 +133,7 @@ const trustItems = [
   },
 ];
 const Weaccept = () => {
+  const navigate = useNavigate();
   return (
     <Box
       sx={{
@@ -224,9 +226,9 @@ const Weaccept = () => {
         <Typography
           sx={{
             fontSize: {
-              xs: "9px",
-              sm: "10px",
-              md: "12px",
+              xs: "13px",
+              sm: "14px",
+              md: "15px",
             },
             lineHeight: 1.55,
             color: "#50647c",
@@ -359,9 +361,9 @@ const Weaccept = () => {
               <Typography
                 sx={{
                   fontSize: {
-                    xs: "11px",
-                    sm: "11px",
-                    md: "11px",
+                    xs: "13px",
+                    sm: "13px",
+                    md: "13px",
                   },
                   fontWeight: 800,
                   color: "#10284a",
@@ -375,9 +377,9 @@ const Weaccept = () => {
               <Typography
                 sx={{
                   fontSize: {
-                    xs: "8px",
-                    sm: "8px",
-                    md: "8px",
+                    xs: "13px",
+                    sm: "13px",
+                    md: "13px",
                   },
                   lineHeight: 1.5,
                   color: "#536982",
@@ -565,9 +567,9 @@ const Weaccept = () => {
                 sx={{
                   color: "#ffffff",
                   fontSize: {
-                    xs: "8px",
-                    sm: "9px",
-                    md: "9px",
+                    xs: "9.5px",
+                    sm: "9.5px",
+                    md: "12px",
                   },
                   fontWeight: 700,
                   letterSpacing: "1px",
@@ -600,9 +602,9 @@ const Weaccept = () => {
                 sx={{
                   color: "rgba(255,255,255,0.95)",
                   fontSize: {
-                    xs: "9px",
-                    sm: "10px",
-                    md: "11px",
+                    xs: "11px",
+                    sm: "12px",
+                    md: "13px",
                   },
                   lineHeight: 1.4,
                 }}
@@ -639,6 +641,7 @@ const Weaccept = () => {
               endIcon={<ArrowForwardIcon />}
               whileHover={{ scale: 1.06, y: -3 }}
               whileTap={{ scale: 0.96 }}
+              onClick={() => navigate("/contact")}
               sx={{
                 minWidth: {
                   xs: "145px",
@@ -943,9 +946,9 @@ const Weaccept = () => {
               <Typography
                 sx={{
                   fontSize: {
-                    xs: "9px",
-                    sm: "8px",
-                    md: "10px",
+                    xs: "12px",
+                    sm: "12px",
+                    md: "13px",
                   },
                   color: "#536982",
                   lineHeight: 1.4,

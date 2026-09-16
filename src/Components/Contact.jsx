@@ -345,7 +345,7 @@ const Contact = () => {
                                                     color: NAVY,
                                                 }}
                                             >
-                                                +91 98765 43210
+                                                +91 81221 22624
                                             </Typography>
                                         </Box>
                                     </Box>
@@ -393,7 +393,7 @@ const Contact = () => {
                                                     wordBreak: "break-word",
                                                 }}
                                             >
-                                                support@gadgethub.com
+                                                Bismiscrapmyd@gmail.com
                                             </Typography>
                                         </Box>
                                     </Box>
@@ -440,7 +440,7 @@ const Contact = () => {
                                                     color: NAVY,
                                                 }}
                                             >
-                                                Chennai, Tamil Nadu
+                                                No.5 JK Garden Keenikarai, Mayiladuthurai, Tamil Nadu 609001
                                             </Typography>
                                         </Box>
                                     </Box>

@@ -1,3 +1,4 @@
+
 import React from "react";
 import { motion } from "framer-motion";
 import { Link as RouterLink } from "react-router-dom";
@@ -23,9 +24,11 @@ import {
   YouTube,
   Bolt,
 } from "@mui/icons-material";
+
 // ============================================================
 // THEME
 // ============================================================
+
 const theme = createTheme({
   palette: {
     primary: {
@@ -43,17 +46,19 @@ const theme = createTheme({
     },
   },
   typography: {
-    fontFamily:
-      '"Poppins", "Roboto", "Helvetica", "Arial", sans-serif',
+    fontFamily: '"Poppins", "Roboto", "Helvetica", "Arial", sans-serif',
   },
 });
+
 // ============================================================
 // FOOTER
 // ============================================================
+
 const Footer = () => {
   // ==========================================================
   // DATA
   // ==========================================================
+
   const quickLinks = [
     { name: "Home", path: "/" },
     { name: "What We Buy", path: "/what-we-buy" },
@@ -62,6 +67,7 @@ const Footer = () => {
     { name: "About Us", path: "/about" },
     { name: "Contact Us", path: "/contact" },
   ];
+
   const services = [
     "Sell Old Smartphones",
     "Buy Certified Laptops",
@@ -70,6 +76,7 @@ const Footer = () => {
     "32-Point Quality Check",
     "Warranty Claims",
   ];
+
   const socialIcons = [
     <Facebook />,
     <Instagram />,
@@ -77,9 +84,11 @@ const Footer = () => {
     <LinkedIn />,
     <YouTube />,
   ];
+
   // ==========================================================
   // RETURN
   // ==========================================================
+
   return (
     <ThemeProvider theme={theme}>
       <Box
@@ -98,8 +107,7 @@ const Footer = () => {
             sm: 3.5,
             md: 4,
           },
-          borderTop:
-            "1px solid rgba(255,255,255,0.08)",
+          borderTop: "1px solid rgba(255,255,255,0.08)",
           position: "relative",
           overflow: "hidden",
           boxSizing: "border-box",
@@ -119,6 +127,7 @@ const Footer = () => {
           {/* ==================================================
               MAIN FOOTER
           ================================================== */}
+
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -149,14 +158,29 @@ const Footer = () => {
               {/* ==================================================
                   BRAND
               ================================================== */}
-              <Box>
+
+              <Box
+                sx={{
+                  textAlign: {
+                    xs: "center",
+                    sm: "left",
+                    md: "left",
+                  },
+                }}
+              >
                 {/* LOGO */}
+
                 <Box
                   sx={{
                     display: "flex",
                     alignItems: "center",
                     gap: 1.5,
                     mb: 2.5,
+                    justifyContent: {
+                      xs: "center",
+                      sm: "flex-start",
+                      md: "flex-start",
+                    },
                   }}
                 >
                   <Avatar
@@ -173,8 +197,7 @@ const Footer = () => {
                         md: 48,
                       },
                       fontWeight: 900,
-                      boxShadow:
-                        "0 8px 20px rgba(0,79,230,0.4)",
+                      boxShadow: "0 8px 20px rgba(0,79,230,0.4)",
                     }}
                   >
                     <Bolt
@@ -186,6 +209,7 @@ const Footer = () => {
                       }}
                     />
                   </Avatar>
+
                   <Typography
                     sx={{
                       fontSize: {
@@ -198,35 +222,51 @@ const Footer = () => {
                       letterSpacing: "-0.5px",
                     }}
                   >
-                    ReTech
+                    Bismi
+                    <Box component="span" sx={{ color: "primary.main" }}>
+                      scrap
+                    </Box>
                   </Typography>
                 </Box>
+
                 {/* DESCRIPTION */}
+
                 <Typography
                   sx={{
                     color: "text.secondary",
                     fontSize: {
-                      xs: "11px",
-                      sm: "12px",
-                      md: "14px",
+                      xs: "13px",
+                      sm: "13px",
+                      md: "13px",
                     },
                     fontWeight: 500,
                     lineHeight: 1.8,
                     maxWidth: "520px",
                     mb: 3,
+                    textAlign: {
+                      xs: "center",
+                      sm: "left",
+                      md: "left",
+                    },
                   }}
                 >
-                  Your ultimate digital destination for buying
-                  certified refurbished gadgets and selling your
-                  old electronic devices for instant cash with
-                  100% transparency.
+                  Your ultimate digital destination for buying certified
+                  refurbished gadgets and selling your old electronic devices
+                  for instant cash with 100% transparency.
                 </Typography>
+
                 {/* SOCIAL ICONS */}
+
                 <Box
                   sx={{
                     display: "flex",
                     flexWrap: "wrap",
                     gap: 1,
+                    justifyContent: {
+                      xs: "center",
+                      sm: "flex-start",
+                      md: "flex-start",
+                    },
                   }}
                 >
                   {socialIcons.map((icon, index) => (
@@ -248,16 +288,13 @@ const Footer = () => {
                             sm: 38,
                             md: 40,
                           },
-                          bgcolor:
-                            "rgba(255,255,255,0.05)",
+                          bgcolor: "rgba(255,255,255,0.05)",
                           color: "#ffffff",
                           "&:hover": {
                             bgcolor: "#004fe6",
-                            transform:
-                              "translateY(-3px)",
+                            transform: "translateY(-3px)",
                           },
-                          transition:
-                            "all 0.3s ease",
+                          transition: "all 0.3s ease",
                         }}
                       >
                         {icon}
@@ -266,10 +303,20 @@ const Footer = () => {
                   ))}
                 </Box>
               </Box>
+
               {/* ==================================================
                   QUICK LINKS
               ================================================== */}
-              <Box>
+
+              <Box
+                sx={{
+                  textAlign: {
+                    xs: "center",
+                    sm: "left",
+                    md: "left",
+                  },
+                }}
+              >
                 <Typography
                   sx={{
                     fontSize: {
@@ -284,6 +331,7 @@ const Footer = () => {
                 >
                   Quick Links
                 </Typography>
+
                 <Box
                   sx={{
                     display: "flex",
@@ -291,6 +339,11 @@ const Footer = () => {
                     gap: {
                       xs: 1.2,
                       md: 1.5,
+                    },
+                    alignItems: {
+                      xs: "center",
+                      sm: "flex-start",
+                      md: "flex-start",
                     },
                   }}
                 >
@@ -309,8 +362,7 @@ const Footer = () => {
                         },
                         fontWeight: 600,
                         width: "fit-content",
-                        transition:
-                          "all 0.2s ease",
+                        transition: "all 0.2s ease",
                         "&:hover": {
                           color: "#3b82f6",
                           pl: 0.8,
@@ -322,10 +374,20 @@ const Footer = () => {
                   ))}
                 </Box>
               </Box>
+
               {/* ==================================================
                   SERVICES
               ================================================== */}
-              <Box>
+
+              <Box
+                sx={{
+                  textAlign: {
+                    xs: "center",
+                    sm: "left",
+                    md: "left",
+                  },
+                }}
+              >
                 <Typography
                   sx={{
                     fontSize: {
@@ -340,6 +402,7 @@ const Footer = () => {
                 >
                   Our Services
                 </Typography>
+
                 <Box
                   sx={{
                     display: "flex",
@@ -347,6 +410,11 @@ const Footer = () => {
                     gap: {
                       xs: 1.2,
                       md: 1.5,
+                    },
+                    alignItems: {
+                      xs: "center",
+                      sm: "flex-start",
+                      md: "flex-start",
                     },
                   }}
                 >
@@ -364,8 +432,7 @@ const Footer = () => {
                         },
                         fontWeight: 600,
                         width: "fit-content",
-                        transition:
-                          "all 0.2s ease",
+                        transition: "all 0.2s ease",
                         "&:hover": {
                           color: "#3b82f6",
                           pl: 0.8,
@@ -377,10 +444,20 @@ const Footer = () => {
                   ))}
                 </Box>
               </Box>
+
               {/* ==================================================
                   HEAD OFFICE
               ================================================== */}
-              <Box>
+
+              <Box
+                sx={{
+                  textAlign: {
+                    xs: "center",
+                    sm: "left",
+                    md: "left",
+                  },
+                }}
+              >
                 <Typography
                   sx={{
                     fontSize: {
@@ -395,6 +472,7 @@ const Footer = () => {
                 >
                   Head Office
                 </Typography>
+
                 <Box
                   sx={{
                     display: "flex",
@@ -406,11 +484,17 @@ const Footer = () => {
                   }}
                 >
                   {/* ADDRESS */}
+
                   <Box
                     sx={{
                       display: "flex",
                       alignItems: "flex-start",
                       gap: 1.3,
+                      justifyContent: {
+                        xs: "center",
+                        sm: "flex-start",
+                        md: "flex-start",
+                      },
                     }}
                   >
                     <LocationOn
@@ -421,6 +505,7 @@ const Footer = () => {
                         mt: 0.2,
                       }}
                     />
+
                     <Typography
                       sx={{
                         color: "text.secondary",
@@ -431,18 +516,29 @@ const Footer = () => {
                         },
                         fontWeight: 600,
                         lineHeight: 1.6,
+                        textAlign: {
+                          xs: "left",
+                          sm: "left",
+                          md: "left",
+                        },
                       }}
                     >
-                      123 Tech Park, Digital Avenue,
-                      Chennai, Tamil Nadu - 600001
+                      No.5 JK Garden Keenikarai,Mayiladuthurai, Tamil Nadu 609001
                     </Typography>
                   </Box>
+
                   {/* PHONE */}
+
                   <Box
                     sx={{
                       display: "flex",
                       alignItems: "center",
                       gap: 1.3,
+                      justifyContent: {
+                        xs: "center",
+                        sm: "flex-start",
+                        md: "flex-start",
+                      },
                     }}
                   >
                     <Phone
@@ -452,26 +548,34 @@ const Footer = () => {
                         flexShrink: 0,
                       }}
                     />
+
                     <Typography
                       sx={{
                         color: "text.secondary",
                         fontSize: {
-                          xs: "10px",
-                          sm: "11px",
-                          md: "12px",
+                          xs: "12px",
+                          sm: "12px",
+                          md: "13px",
                         },
                         fontWeight: 600,
                       }}
                     >
-                      +91 98765 43210
+                      +918122122624
                     </Typography>
                   </Box>
+
                   {/* EMAIL */}
+
                   <Box
                     sx={{
                       display: "flex",
                       alignItems: "center",
                       gap: 1.3,
+                      justifyContent: {
+                        xs: "center",
+                        sm: "flex-start",
+                        md: "flex-start",
+                      },
                       minWidth: 0,
                     }}
                   >
@@ -482,38 +586,42 @@ const Footer = () => {
                         flexShrink: 0,
                       }}
                     />
+
                     <Typography
                       sx={{
                         color: "text.secondary",
                         fontSize: {
-                          xs: "10px",
-                          sm: "11px",
-                          md: "12px",
+                          xs: "12px",
+                          sm: "12px",
+                          md: "13px",
                         },
                         fontWeight: 600,
                         overflowWrap: "anywhere",
                       }}
                     >
-                      support@electrohub.com
+                      Bismiscrapmyd@gmail.com
                     </Typography>
                   </Box>
                 </Box>
               </Box>
             </Box>
           </motion.div>
+
           {/* ==================================================
               DIVIDER
           ================================================== */}
+
           <Divider
             sx={{
-              borderColor:
-                "rgba(255,255,255,0.08)",
+              borderColor: "rgba(255,255,255,0.08)",
               mb: 3,
             }}
           />
+
           {/* ==================================================
               BOTTOM FOOTER
           ================================================== */}
+
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -540,6 +648,7 @@ const Footer = () => {
               }}
             >
               {/* COPYRIGHT */}
+
               <Typography
                 sx={{
                   color: "text.secondary",
@@ -552,10 +661,12 @@ const Footer = () => {
                   lineHeight: 1.5,
                 }}
               >
-                © {new Date().getFullYear()} ReTech
-                Electronics Pvt Ltd. All rights reserved.
+                © {new Date().getFullYear()} ReTech Electronics Pvt Ltd. All
+                rights reserved.
               </Typography>
+
               {/* LEGAL LINKS */}
+
               <Box
                 sx={{
                   display: "flex",
@@ -568,32 +679,30 @@ const Footer = () => {
                   },
                 }}
               >
-                {[
-                  "Privacy Policy",
-                  "Terms of Service",
-                  "Refund Policy",
-                ].map((item, index) => (
-                  <Link
-                    key={index}
-                    href="#"
-                    underline="none"
-                    sx={{
-                      color: "text.secondary",
-                      fontSize: {
-                        xs: "9px",
-                        sm: "10px",
-                        md: "12px",
-                      },
-                      fontWeight: 600,
-                      whiteSpace: "nowrap",
-                      "&:hover": {
-                        color: "#3b82f6",
-                      },
-                    }}
-                  >
-                    {item}
-                  </Link>
-                ))}
+                {["Privacy Policy", "Terms of Service", "Refund Policy"].map(
+                  (item, index) => (
+                    <Link
+                      key={index}
+                      href="#"
+                      underline="none"
+                      sx={{
+                        color: "text.secondary",
+                        fontSize: {
+                          xs: "9px",
+                          sm: "10px",
+                          md: "12px",
+                        },
+                        fontWeight: 600,
+                        whiteSpace: "nowrap",
+                        "&:hover": {
+                          color: "#3b82f6",
+                        },
+                      }}
+                    >
+                      {item}
+                    </Link>
+                  )
+                )}
               </Box>
             </Box>
           </motion.div>
@@ -602,4 +711,5 @@ const Footer = () => {
     </ThemeProvider>
   );
 };
+
 export default Footer;

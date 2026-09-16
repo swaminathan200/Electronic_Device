@@ -35,7 +35,7 @@ const Navigation = () => {
     { name: "Conditions We Accept", path: "/condition" },
     { name: "How It Works", path: "/how-it-works" },
     { name: "About Us", path: "/about" },
-    { name: "Contact", path: "/contact" },
+
   ];
 
   useEffect(() => {
@@ -151,9 +151,9 @@ const Navigation = () => {
                           color: BLUE,
                         }}
                       >
-                        Re
+                        Bismi
                         <Box component="span" sx={{ color: DARK }}>
-                          Tech
+                          scrap
                         </Box>
                       </Typography>
 
@@ -196,15 +196,15 @@ const Navigation = () => {
                           color: BLUE,
                         }}
                       >
-                        Re
+                        Bismi
                         <Box component="span" sx={{ color: DARK }}>
-                          Tech
+                          scrap
                         </Box>
                       </Typography>
 
                       <Typography
                         sx={{
-                          fontSize: { xs: "7px", sm: "8px" },
+                          fontSize: { xs: "9.5px", sm: "9.5px" },
                           fontWeight: 700,
                           color: DARK,
                           mt: 0.7,
