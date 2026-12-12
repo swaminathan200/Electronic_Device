@@ -1,1024 +1,649 @@
-import React from "react";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
-    Box,
-    Container,
-    Typography,
-    Card,
-    CardContent,
-    ThemeProvider,
-    createTheme,
+  Box,
+  Container,
+  Typography,
+  Button,
+  ThemeProvider,
+  createTheme,
 } from "@mui/material";
-
 import VerifiedUserIcon from "@mui/icons-material/VerifiedUser";
 import RecyclingIcon from "@mui/icons-material/Recycling";
 import HandshakeIcon from "@mui/icons-material/Handshake";
 import DevicesIcon from "@mui/icons-material/Devices";
 import SecurityIcon from "@mui/icons-material/Security";
+import LocalShippingIcon from "@mui/icons-material/LocalShipping";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import { useNavigate } from "react-router-dom";
 
-const BLUE = "#0866FF";
-const DARK = "#0F172A";
-const TEXT = "#475569";
-const LIGHT_BLUE = "#F1F7FF";
-const BORDER = "#E2EAF5";
+// ==================== THEME COLORS ====================
+const COLORS = {
+  primary: "#20a653",
+  emerald: "#168344",
+  teal: "#0d9488",
+  mint: "#83ff9c",
+  paleGreen: "#e9fbea",
+  surface: "#f6fcf8",
+  white: "#ffffff",
+  text: "#183d26",
+  muted: "#55705e",
+  border: "rgba(32, 166, 83, 0.18)",
+};
 
 const theme = createTheme({
-    typography: {
-        fontFamily: "Poppins, Roboto, Arial, sans-serif",
-    },
-    palette: {
-        primary: {
-            main: BLUE,
-        },
-    },
+  typography: {
+    fontFamily: '"Plus Jakarta Sans", "Poppins", "Roboto", sans-serif',
+  },
+  palette: {
+    primary: { main: COLORS.primary },
+  },
 });
 
-const trustPoints = [
-    {
-        icon: <VerifiedUserIcon />,
-        title: "Trusted Process",
-        text: "A simple and transparent device evaluation process.",
-    },
-    {
-        icon: <RecyclingIcon />,
-        title: "Responsible Reuse",
-        text: "We help give old electronics a better second life.",
-    },
-    {
-        icon: <HandshakeIcon />,
-        title: "Fair Experience",
-        text: "We focus on clear communication and fair evaluation.",
-    },
+// ==================== ANIMATIONS ====================
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+const stagger = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.1 } },
+};
+
+const cardSpring = {
+  hidden: { opacity: 0, y: 20, scale: 0.97 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { type: "spring", stiffness: 250, damping: 22 },
+  },
+};
+
+// ==================== DATA ====================
+const pillarTabs = [
+  {
+    key: "mission",
+    label: "Our Mission",
+    heading: "Making E-Waste Recycling Effortless & Transparent",
+    body: "We simplify how households and offices sell damaged, broken, or outdated electronics—offering fair on-spot valuation and doorstep pickup with zero hassle.",
+    highlight: "Simple & Transparent Buyback",
+    accent: "#20a653",
+  },
+  {
+    key: "vision",
+    label: "Our Vision",
+    heading: "A Cleaner Future With Zero Landfill E-Waste",
+    body: "Every discarded laptop, phone, and circuit board holds recoverable value. Our vision is to keep toxic electronic scrap out of landfills through responsible recovery.",
+    highlight: "100% Eco-Responsible Recovery",
+    accent: "#0d9488",
+  },
+  {
+    key: "values",
+    label: "Our Values",
+    heading: "Built on Trust, Data Safety & Fair Pricing",
+    body: "From secure storage handling to honest device grading, we treat every customer and every device with complete transparency and care.",
+    highlight: "Trust, Safety & Fairness",
+    accent: "#d97706",
+  },
+];
+
+const bentoStats = [
+  {
+    icon: <LocalShippingIcon />,
+    title: "Doorstep Pickup",
+    subtitle: "Direct home & office collection",
+    bg: "#eafaf0",
+    accent: "#20a653",
+  },
+  {
+    icon: <VerifiedUserIcon />,
+    title: "Trusted Process",
+    subtitle: "Clear, honest device grading",
+    bg: "#e6f8f6",
+    accent: "#0d9488",
+  },
+  {
+    icon: <HandshakeIcon />,
+    title: "Fair Experience",
+    subtitle: "Instant quote & quick payout",
+    bg: "#fef7e6",
+    accent: "#d97706",
+  },
+  {
+    icon: <RecyclingIcon />,
+    title: "Responsible Reuse",
+    subtitle: "Giving tech a second life",
+    bg: "#f3edff",
+    accent: "#7c3aed",
+  },
 ];
 
 const services = [
-    {
-        icon: <DevicesIcon />,
-        title: "Damaged Devices",
-        text: "We accept electronic devices with physical damage, broken screens, damaged ports and other issues.",
-    },
-    {
-        icon: <SecurityIcon />,
-        title: "Non-Working Devices",
-        text: "Devices that do not power on, have hardware problems or are completely non-functional can be evaluated.",
-    },
-    {
-        icon: <RecyclingIcon />,
-        title: "Old Electronics",
-        text: "We accept old and outdated electronic devices that are no longer useful to you.",
-    },
+  {
+    tag: "PHYSICAL & SCREEN",
+    icon: <DevicesIcon />,
+    title: "Damaged Devices",
+    text: "We accept electronic devices with physical damage, broken screens, damaged ports, and other external issues.",
+    accent: "#20a653",
+    softBg: "#eafaf0",
+    gradient: "linear-gradient(135deg, #20a653 0%, #34d399 100%)",
+  },
+  {
+    tag: "DEAD OR FAULTY",
+    icon: <SecurityIcon />,
+    title: "Non-Working Devices",
+    text: "Devices that do not power on, have motherboard or hardware faults, or are completely non-functional can be evaluated.",
+    accent: "#0d9488",
+    softBg: "#e6f8f6",
+    gradient: "linear-gradient(135deg, #0d9488 0%, #2dd4bf 100%)",
+  },
+  {
+    tag: "LEGACY & SCRAP",
+    icon: <RecyclingIcon />,
+    title: "Old Electronics",
+    text: "We accept old, vintage, and outdated electronic devices that are sitting unused at your home or workplace.",
+    accent: "#d97706",
+    softBg: "#fef7e6",
+    gradient: "linear-gradient(135deg, #d97706 0%, #fbbf24 100%)",
+  },
 ];
 
+// ==================== COMPONENT ====================
 const About = () => {
-    return (
-        <ThemeProvider theme={theme}>
+  const [activePillar, setActivePillar] = useState(pillarTabs[0]);
+  const navigate = useNavigate();
+
+  return (
+    <ThemeProvider theme={theme}>
+      <Box
+        sx={{
+          width: "100%",
+          backgroundColor: COLORS.white,
+          overflow: "hidden",
+        }}
+      >
+        {/* =====================================================
+            1. MODERN BENTO HERO SECTION
+        ===================================================== */}
+        <Box
+          sx={{
+            width: "100%",
+            position: "relative",
+            background:
+              "linear-gradient(135deg, #f4fcf6 0%, #e6f9eb 52%, #ddf6ee 100%)",
+            borderBottom: `1px solid ${COLORS.border}`,
+            py: { xs: 5, sm: 6.5, md: 8 },
+          }}
+        >
+          {/* Subtle Dot Pattern */}
+          <Box
+            sx={{
+              position: "absolute",
+              inset: 0,
+              backgroundImage:
+                "radial-gradient(rgba(32, 166, 83, 0.16) 1px, transparent 1px)",
+              backgroundSize: "24px 24px",
+              opacity: 0.55,
+              pointerEvents: "none",
+            }}
+          />
+
+          <Container
+            maxWidth="xl"
+            sx={{
+              position: "relative",
+              zIndex: 2,
+              px: { xs: 2.5, sm: 4, md: 6, lg: 10 },
+            }}
+          >
             <Box
-                sx={{
-                    width: "100%",
-                    backgroundColor: "#FFFFFF",
-                    overflow: "hidden",
-                }}
+              sx={{
+                display: "grid",
+                gridTemplateColumns: { xs: "1fr", lg: "1.1fr 0.9fr" },
+                gap: { xs: 4, md: 5 },
+                alignItems: "center",
+              }}
             >
-                {/* ================= ABOUT HEADER ================= */}
+              {/* LEFT BRAND STORY */}
+              <Box
+                component={motion.div}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeUp}
+              >
                 <Box
-                    sx={{
-                        width: "100%",
-                        background:
-                            "linear-gradient(135deg, #F8FBFF 0%, #EEF6FF 100%)",
-                        py: {
-                            xs: 6,
-                            sm: 7,
-                            md: 9,
-                        },
-                    }}
+                  sx={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 1,
+                    px: 2,
+                    py: 0.5,
+                    borderRadius: "30px",
+                    backgroundColor: COLORS.white,
+                    border: `1px solid ${COLORS.border}`,
+                    mb: 2,
+                  }}
                 >
-                    <Container
-                        maxWidth="xl"
-                        sx={{
-                            px: {
-                                xs: 2,
-                                sm: 3,
-                                md: 4,
-                                lg: 10,
-                            },
-                        }}
-                    >
-                        <Box
-                            sx={{
-                                display: "grid",
-                                gridTemplateColumns: {
-                                    xs: "1fr",
-                                    md: "1.05fr 0.95fr",
-                                },
-                                alignItems: "center",
-                                gap: {
-                                    xs: 4,
-                                    md: 3,
-                                    lg: 4,
-                                },
-                            }}
-                        >
-                            {/* LEFT CONTENT */}
-                            <Box>
-                                <Typography
-                                    sx={{
-                                        fontSize: {
-                                            xs: 13,
-                                            sm: 14,
-                                        },
-                                        fontWeight: 700,
-                                        color: BLUE,
-                                        letterSpacing: "2px",
-                                        mb: 1.5,
-                                    }}
-                                >
-                                    ABOUT US
-                                </Typography>
-
-                                <Typography
-                                    component="h1"
-                                    sx={{
-                                        fontSize: {
-                                            xs: "34px",
-                                            sm: "42px",
-                                            md: "50px",
-                                            lg: "54px",
-                                        },
-                                        lineHeight: 1.12,
-                                        fontWeight: 800,
-                                        color: DARK,
-                                        mb: 2.5,
-                                        maxWidth: "620px",
-                                    }}
-                                >
-                                    Giving Old Devices a New Purpose
-                                </Typography>
-
-                                <Typography
-                                    sx={{
-                                        fontSize: {
-                                            xs: "15px",
-                                            sm: "16px",
-                                            md: "17px",
-                                        },
-                                        lineHeight: 1.8,
-                                        color: TEXT,
-                                        maxWidth: "600px",
-                                    }}
-                                >
-                                    We buy damaged, non-working and old electronic devices and
-                                    help them find a better purpose through responsible reuse
-                                    and recycling.
-                                </Typography>
-                            </Box>
-
-                            {/* RIGHT DEVICE VISUAL */}
-                            <Box
-                                sx={{
-                                    display: "flex",
-                                    justifyContent: {
-                                        xs: "center",
-                                        md: "flex-end",
-                                    },
-                                }}
-                            >
-                                <Box
-                                    sx={{
-                                        width: {
-                                            xs: 280,
-                                            sm: 340,
-                                            md: 390,
-                                            lg: 420,
-                                        },
-                                        height: {
-                                            xs: 230,
-                                            sm: 280,
-                                            md: 310,
-                                            lg: 325,
-                                        },
-                                        borderRadius: "28px",
-                                        background:
-                                            "linear-gradient(145deg, #FFFFFF 0%, #EAF3FF 100%)",
-                                        border: `1px solid ${BORDER}`,
-                                        boxShadow:
-                                            "0 25px 60px rgba(15, 23, 42, 0.10)",
-                                        position: "relative",
-                                        overflow: "hidden",
-                                    }}
-                                >
-                                    {/* LAPTOP SCREEN */}
-                                    <Box
-                                        sx={{
-                                            position: "absolute",
-                                            width: {
-                                                xs: 170,
-                                                sm: 205,
-                                                md: 235,
-                                                lg: 250,
-                                            },
-                                            height: {
-                                                xs: 105,
-                                                sm: 125,
-                                                md: 140,
-                                                lg: 150,
-                                            },
-                                            backgroundColor: "#D9E8FA",
-                                            border: "7px solid #8BA9C8",
-                                            borderRadius: "12px",
-                                            left: "50%",
-                                            top: "43%",
-                                            transform:
-                                                "translate(-50%, -50%) rotate(-4deg)",
-                                            boxShadow:
-                                                "0 15px 25px rgba(15, 23, 42, 0.15)",
-                                        }}
-                                    >
-                                        <Box
-                                            sx={{
-                                                width: "55%",
-                                                height: "7px",
-                                                borderRadius: "10px",
-                                                backgroundColor: BLUE,
-                                                position: "absolute",
-                                                top: "35%",
-                                                left: "22%",
-                                                opacity: 0.75,
-                                            }}
-                                        />
-
-                                        <Box
-                                            sx={{
-                                                width: "35%",
-                                                height: "7px",
-                                                borderRadius: "10px",
-                                                backgroundColor: "#9CB7D5",
-                                                position: "absolute",
-                                                top: "50%",
-                                                left: "32%",
-                                            }}
-                                        />
-                                    </Box>
-
-                                    {/* LAPTOP BASE */}
-                                    <Box
-                                        sx={{
-                                            position: "absolute",
-                                            width: {
-                                                xs: 205,
-                                                sm: 245,
-                                                md: 280,
-                                                lg: 295,
-                                            },
-                                            height: "12px",
-                                            backgroundColor: "#7895B4",
-                                            borderRadius: "0 0 15px 15px",
-                                            left: "50%",
-                                            top: "67%",
-                                            transform: "translateX(-50%)",
-                                        }}
-                                    />
-
-                                    {/* PHONE */}
-                                    <Box
-                                        sx={{
-                                            position: "absolute",
-                                            width: {
-                                                xs: 55,
-                                                sm: 65,
-                                                md: 70,
-                                            },
-                                            height: {
-                                                xs: 105,
-                                                sm: 120,
-                                                md: 132,
-                                            },
-                                            backgroundColor: "#FFFFFF",
-                                            border: "5px solid #5F7FA4",
-                                            borderRadius: "12px",
-                                            right: {
-                                                xs: 18,
-                                                sm: 28,
-                                                md: 32,
-                                            },
-                                            bottom: {
-                                                xs: 22,
-                                                sm: 28,
-                                                md: 30,
-                                            },
-                                            transform: "rotate(9deg)",
-                                            boxShadow:
-                                                "0 12px 25px rgba(15, 23, 42, 0.12)",
-                                        }}
-                                    >
-                                        <Box
-                                            sx={{
-                                                width: "55%",
-                                                height: "5px",
-                                                borderRadius: "10px",
-                                                backgroundColor: BLUE,
-                                                position: "absolute",
-                                                top: "35%",
-                                                left: "22%",
-                                            }}
-                                        />
-                                    </Box>
-
-                                    {/* DECORATIVE CIRCLES */}
-                                    <Box
-                                        sx={{
-                                            position: "absolute",
-                                            width: 65,
-                                            height: 65,
-                                            borderRadius: "50%",
-                                            backgroundColor:
-                                                "rgba(8, 102, 255, 0.10)",
-                                            top: 20,
-                                            right: 25,
-                                        }}
-                                    />
-
-                                    <Box
-                                        sx={{
-                                            position: "absolute",
-                                            width: 40,
-                                            height: 40,
-                                            borderRadius: "50%",
-                                            backgroundColor:
-                                                "rgba(8, 102, 255, 0.12)",
-                                            bottom: 20,
-                                            left: 25,
-                                        }}
-                                    />
-                                </Box>
-                            </Box>
-                        </Box>
-                    </Container>
+                  <Box
+                    component={motion.span}
+                    animate={{ scale: [1, 1.4, 1], opacity: [0.5, 1, 0.5] }}
+                    transition={{ duration: 1.8, repeat: Infinity }}
+                    sx={{
+                      width: 7,
+                      height: 7,
+                      borderRadius: "50%",
+                      backgroundColor: COLORS.primary,
+                    }}
+                  />
+                  <Typography
+                    sx={{
+                      fontSize: "12px",
+                      fontWeight: 600,
+                      letterSpacing: "1.8px",
+                      color: COLORS.emerald,
+                    }}
+                  >
+                    ABOUT BISMISCRAP
+                  </Typography>
                 </Box>
 
-                {/* ================= TRUST BAR ================= */}
-                <Box
-                    sx={{
-                        width: "100%",
-                        borderTop: `1px solid ${BORDER}`,
-                        borderBottom: `1px solid ${BORDER}`,
-                        backgroundColor: "#FFFFFF",
-                    }}
+                <Typography
+                  component="h1"
+                  sx={{
+                    fontSize: { xs: "34px", sm: "44px", md: "54px" },
+                    lineHeight: 1.1,
+                    fontWeight: 700,
+                    letterSpacing: "-1px",
+                    color: COLORS.text,
+                    mb: 2,
+                  }}
                 >
-                    <Container
-                        maxWidth="xl"
-                        sx={{
-                            px: {
-                                xs: 4,
-                                sm: 6,
-                                md: 8,
-                                lg: 10,
-                            },
-                        }}
-                    >
-                        <Box
-                            sx={{
-                                display: "grid",
-                                gridTemplateColumns: {
-                                    xs: "1fr",
-                                    sm: "repeat(3, 1fr)",
-                                },
-                            }}
-                        >
-                            {trustPoints.map((item, index) => (
-                                <Box
-                                    key={item.title}
-                                    sx={{
-                                        display: "flex",
-                                        alignItems: "center",
-                                        gap: 1.5,
-                                        py: {
-                                            xs: 2.5,
-                                            sm: 3,
-                                        },
-                                        px: {
-                                            xs: 1,
-                                            sm: 2,
-                                            md: 2.5,
-                                        },
-                                        borderRight: {
-                                            sm:
-                                                index !== trustPoints.length - 1
-                                                    ? `1px solid ${BORDER}`
-                                                    : "none",
-                                        },
-                                        borderBottom: {
-                                            xs:
-                                                index !== trustPoints.length - 1
-                                                    ? `1px solid ${BORDER}`
-                                                    : "none",
-                                            sm: "none",
-                                        },
-                                    }}
-                                >
-                                    <Box
-                                        sx={{
-                                            width: 42,
-                                            height: 42,
-                                            borderRadius: "12px",
-                                            backgroundColor: LIGHT_BLUE,
-                                            color: BLUE,
-                                            display: "flex",
-                                            alignItems: "center",
-                                            justifyContent: "center",
-                                            flexShrink: 0,
-                                        }}
-                                    >
-                                        {item.icon}
-                                    </Box>
-
-                                    <Box>
-                                        <Typography
-                                            sx={{
-                                                fontSize: 14,
-                                                fontWeight: 700,
-                                                color: DARK,
-                                                mb: 0.3,
-                                            }}
-                                        >
-                                            {item.title}
-                                        </Typography>
-
-                                        <Typography
-                                            sx={{
-                                                fontSize: 12.5,
-                                                lineHeight: 1.5,
-                                                color: TEXT,
-                                            }}
-                                        >
-                                            {item.text}
-                                        </Typography>
-                                    </Box>
-                                </Box>
-                            ))}
-                        </Box>
-                    </Container>
-                </Box>
-
-                {/* ================= WHO WE ARE ================= */}
-                <Box
+                  Giving Old Devices a{" "}
+                  <Box
+                    component="span"
                     sx={{
-                        width: "100%",
-                        py: {
-                            xs: 6,
-                            sm: 7,
-                            md: 9,
-                        },
-                        backgroundColor: "#FFFFFF",
+                      background: `linear-gradient(120deg, ${COLORS.primary}, ${COLORS.teal})`,
+                      WebkitBackgroundClip: "text",
+                      WebkitTextFillColor: "transparent",
                     }}
+                  >
+                    New Purpose
+                  </Box>
+                </Typography>
+
+                <Typography
+                  sx={{
+                    fontSize: { xs: "15px", sm: "16.5px", md: "17.5px" },
+                    fontWeight: 400,
+                    lineHeight: 1.75,
+                    color: COLORS.muted,
+                    maxWidth: "580px",
+                    mb: 3,
+                  }}
                 >
-                    <Container
-                        maxWidth="xl"
-                        sx={{
-                            px: {
-                                xs: 4,
-                                sm: 6,
-                                md: 8,
-                                lg: 10,
-                            },
-                        }}
-                    >
-                        <Box
-                            sx={{
-                                display: "grid",
-                                gridTemplateColumns: {
-                                    xs: "1fr",
-                                    md: "0.95fr 1.05fr",
-                                },
-                                alignItems: "center",
-                                gap: {
-                                    xs: 3,
-                                    md: 2.5,
-                                    lg: 3,
-                                },
-                            }}
-                        >
-                            {/* LEFT VISUAL */}
-                            <Box
-                                sx={{
-                                    display: "flex",
-                                    justifyContent: {
-                                        xs: "center",
-                                        md: "flex-start",
-                                    },
-                                }}
-                            >
-                                <Box
-                                    sx={{
-                                        width: {
-                                            xs: 285,
-                                            sm: 350,
-                                            md: 410,
-                                            lg: 430,
-                                        },
-                                        height: {
-                                            xs: 270,
-                                            sm: 320,
-                                            md: 360,
-                                            lg: 370,
-                                        },
-                                        borderRadius: "28px",
-                                        background:
-                                            "linear-gradient(145deg, #F4F8FF 0%, #E8F2FF 100%)",
-                                        border: `1px solid ${BORDER}`,
-                                        position: "relative",
-                                        overflow: "hidden",
-                                        boxShadow:
-                                            "0 20px 50px rgba(15, 23, 42, 0.08)",
-                                    }}
-                                >
-                                    {/* MAIN EVALUATION CARD */}
-                                    <Box
-                                        sx={{
-                                            position: "absolute",
-                                            width: {
-                                                xs: 210,
-                                                sm: 250,
-                                                md: 280,
-                                                lg: 295,
-                                            },
-                                            height: {
-                                                xs: 145,
-                                                sm: 170,
-                                                md: 190,
-                                            },
-                                            borderRadius: "18px",
-                                            backgroundColor: "#FFFFFF",
-                                            border: `1px solid ${BORDER}`,
-                                            left: "50%",
-                                            top: "50%",
-                                            transform:
-                                                "translate(-50%, -50%)",
-                                            boxShadow:
-                                                "0 15px 35px rgba(15, 23, 42, 0.10)",
-                                            p: {
-                                                xs: 2,
-                                                md: 2.5,
-                                            },
-                                        }}
-                                    >
-                                        <Typography
-                                            sx={{
-                                                fontSize: {
-                                                    xs: 12,
-                                                    md: 14,
-                                                },
-                                                fontWeight: 700,
-                                                color: DARK,
-                                                mb: 2,
-                                            }}
-                                        >
-                                            Device Evaluation
-                                        </Typography>
+                  We buy damaged, non-working, and old electronic devices and
+                  help them find a better purpose through responsible reuse and
+                  eco-certified recycling.
+                </Typography>
 
-                                        {[70, 55, 82].map((width, index) => (
-                                            <Box
-                                                key={index}
-                                                sx={{
-                                                    mb: 1.5,
-                                                    width: "100%",
-                                                    height: 9,
-                                                    borderRadius: "20px",
-                                                    backgroundColor: "#EDF3FA",
-                                                    overflow: "hidden",
-                                                }}
-                                            >
-                                                <Box
-                                                    sx={{
-                                                        width: `${width}%`,
-                                                        height: "100%",
-                                                        borderRadius: "20px",
-                                                        backgroundColor: BLUE,
-                                                        opacity:
-                                                            index === 1 ? 0.65 : 0.85,
-                                                    }}
-                                                />
-                                            </Box>
-                                        ))}
-
-                                        <Box
-                                            sx={{
-                                                mt: 2,
-                                                display: "flex",
-                                                justifyContent: "space-between",
-                                                alignItems: "center",
-                                            }}
-                                        >
-                                            <Typography
-                                                sx={{
-                                                    fontSize: 11,
-                                                    color: TEXT,
-                                                }}
-                                            >
-                                                Transparent Process
-                                            </Typography>
-
-                                            <Box
-                                                sx={{
-                                                    width: 28,
-                                                    height: 28,
-                                                    borderRadius: "50%",
-                                                    backgroundColor: LIGHT_BLUE,
-                                                    color: BLUE,
-                                                    display: "flex",
-                                                    alignItems: "center",
-                                                    justifyContent: "center",
-                                                }}
-                                            >
-                                                <VerifiedUserIcon
-                                                    sx={{
-                                                        fontSize: 17,
-                                                    }}
-                                                />
-                                            </Box>
-                                        </Box>
-                                    </Box>
-
-                                    {/* DECORATIVE CIRCLES */}
-                                    <Box
-                                        sx={{
-                                            position: "absolute",
-                                            width: 80,
-                                            height: 80,
-                                            borderRadius: "50%",
-                                            backgroundColor:
-                                                "rgba(8, 102, 255, 0.10)",
-                                            top: -25,
-                                            left: -20,
-                                        }}
-                                    />
-
-                                    <Box
-                                        sx={{
-                                            position: "absolute",
-                                            width: 65,
-                                            height: 65,
-                                            borderRadius: "50%",
-                                            backgroundColor:
-                                                "rgba(8, 102, 255, 0.08)",
-                                            bottom: -15,
-                                            right: -10,
-                                        }}
-                                    />
-                                </Box>
-                            </Box>
-
-                            {/* RIGHT CONTENT */}
-                            <Box>
-                                <Typography
-                                    sx={{
-                                        fontSize: {
-                                            xs: 13,
-                                            sm: 14,
-                                        },
-                                        fontWeight: 700,
-                                        color: BLUE,
-                                        letterSpacing: "1.5px",
-                                        mb: 1.2,
-                                    }}
-                                >
-                                    WHO WE ARE
-                                </Typography>
-
-                                <Typography
-                                    component="h2"
-                                    sx={{
-                                        fontSize: {
-                                            xs: "30px",
-                                            sm: "36px",
-                                            md: "40px",
-                                            lg: "42px",
-                                        },
-                                        lineHeight: 1.18,
-                                        fontWeight: 800,
-                                        color: DARK,
-                                        mb: 2,
-                                    }}
-                                >
-                                    A Simple Way to Give Electronics a Second Chance
-                                </Typography>
-
-                                <Typography
-                                    sx={{
-                                        fontSize: {
-                                            xs: "14px",
-                                            sm: "15px",
-                                            md: "16px",
-                                        },
-                                        lineHeight: 1.8,
-                                        color: TEXT,
-                                        mb: 2.5,
-                                    }}
-                                >
-                                    We make it easier for people to sell their unwanted
-                                    electronic devices, even when those devices are damaged,
-                                    old or no longer working.
-                                </Typography>
-
-                                <Typography
-                                    sx={{
-                                        fontSize: {
-                                            xs: "14px",
-                                            sm: "15px",
-                                            md: "16px",
-                                        },
-                                        lineHeight: 1.8,
-                                        color: TEXT,
-                                        mb: 3,
-                                    }}
-                                >
-                                    Our focus is on responsible device buyback, transparent
-                                    evaluation and helping reduce unnecessary electronic waste.
-                                </Typography>
-
-                                {/* MISSION / VISION / VALUES */}
-                                <Box
-                                    sx={{
-                                        display: "grid",
-                                        gridTemplateColumns: {
-                                            xs: "1fr",
-                                            sm: "repeat(3, 1fr)",
-                                        },
-                                        gap: 1.5,
-                                    }}
-                                >
-                                    <Box
-                                        sx={{
-                                            p: 2,
-                                            borderRadius: "14px",
-                                            backgroundColor: LIGHT_BLUE,
-                                            border: `1px solid ${BORDER}`,
-                                        }}
-                                    >
-                                        <Typography
-                                            sx={{
-                                                fontSize: 13,
-                                                fontWeight: 700,
-                                                color: DARK,
-                                                mb: 0.7,
-                                            }}
-                                        >
-                                            Our Mission
-                                        </Typography>
-
-                                        <Typography
-                                            sx={{
-                                                fontSize: 12,
-                                                lineHeight: 1.6,
-                                                color: TEXT,
-                                            }}
-                                        >
-                                            Make device selling simple and transparent.
-                                        </Typography>
-                                    </Box>
-
-                                    <Box
-                                        sx={{
-                                            p: 2,
-                                            borderRadius: "14px",
-                                            backgroundColor: LIGHT_BLUE,
-                                            border: `1px solid ${BORDER}`,
-                                        }}
-                                    >
-                                        <Typography
-                                            sx={{
-                                                fontSize: 13,
-                                                fontWeight: 700,
-                                                color: DARK,
-                                                mb: 0.7,
-                                            }}
-                                        >
-                                            Our Vision
-                                        </Typography>
-
-                                        <Typography
-                                            sx={{
-                                                fontSize: 12,
-                                                lineHeight: 1.6,
-                                                color: TEXT,
-                                            }}
-                                        >
-                                            Reduce unnecessary electronic waste.
-                                        </Typography>
-                                    </Box>
-
-                                    <Box
-                                        sx={{
-                                            p: 2,
-                                            borderRadius: "14px",
-                                            backgroundColor: LIGHT_BLUE,
-                                            border: `1px solid ${BORDER}`,
-                                        }}
-                                    >
-                                        <Typography
-                                            sx={{
-                                                fontSize: 13,
-                                                fontWeight: 700,
-                                                color: DARK,
-                                                mb: 0.7,
-                                            }}
-                                        >
-                                            Our Values
-                                        </Typography>
-
-                                        <Typography
-                                            sx={{
-                                                fontSize: 12,
-                                                lineHeight: 1.6,
-                                                color: TEXT,
-                                            }}
-                                        >
-                                            Trust, fairness and responsible reuse.
-                                        </Typography>
-                                    </Box>
-                                </Box>
-                            </Box>
-                        </Box>
-                    </Container>
-                </Box>
-
-                {/* ================= WHAT WE DO ================= */}
-                <Box
+                <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1.5 }}>
+                  <Button
+                    component={motion.button}
+                    whileHover={{ scale: 1.03, y: -2 }}
+                    whileTap={{ scale: 0.97 }}
+                    variant="contained"
+                    endIcon={<ArrowForwardIcon />}
+                    onClick={() => navigate("/contact")}
                     sx={{
-                        width: "100%",
-                        backgroundColor: "#F8FBFF",
-                        py: {
-                            xs: 6,
-                            sm: 7,
-                            md: 9,
-                        },
+                      px: 3,
+                      py: 1.25,
+                      borderRadius: "12px",
+                      backgroundColor: COLORS.primary,
+                      color: COLORS.white,
+                      fontWeight: 600,
+                      textTransform: "none",
+                      fontSize: "14.5px",
+                      boxShadow: "0 8px 20px rgba(32, 166, 83, 0.22)",
+                      "&:hover": {
+                        backgroundColor: COLORS.emerald,
+                        boxShadow: "0 12px 24px rgba(22, 131, 68, 0.28)",
+                      },
                     }}
-                >
-                    <Container
-                        maxWidth="xl"
-                        sx={{
-                            px: {
-                                xs: 4,
-                                sm: 6,
-                                md: 8,
-                                lg: 10,
-                            },
-                        }}
-                    >
-                        {/* SECTION TITLE */}
-                        <Box
-                            sx={{
-                                textAlign: "center",
-                                mb: {
-                                    xs: 4.5,
-                                    md: 5.5,
-                                },
-                            }}
-                        >
-                            <Typography
-                                sx={{
-                                    fontSize: {
-                                        xs: 13,
-                                        sm: 14,
-                                    },
-                                    fontWeight: 700,
-                                    color: BLUE,
-                                    letterSpacing: "1.8px",
-                                    mb: 1.2,
-                                }}
-                            >
-                                WHAT WE DO
-                            </Typography>
+                  >
+                    Schedule Pickup
+                  </Button>
 
-                            <Typography
-                                component="h2"
-                                sx={{
-                                    fontSize: {
-                                        xs: "30px",
-                                        sm: "36px",
-                                        md: "42px",
-                                    },
-                                    lineHeight: 1.2,
-                                    fontWeight: 800,
-                                    color: DARK,
-                                    mb: 1.5,
-                                }}
-                            >
-                                Devices We Accept
-                            </Typography>
-
-                            <Typography
-                                sx={{
-                                    fontSize: {
-                                        xs: "14px",
-                                        sm: "15px",
-                                        md: "16px",
-                                    },
-                                    lineHeight: 1.7,
-                                    color: TEXT,
-                                    maxWidth: "680px",
-                                    mx: "auto",
-                                }}
-                            >
-                                We focus on buying damaged, non-working and old electronic
-                                devices that may no longer be useful to you.
-                            </Typography>
-                        </Box>
-
-                        {/* SERVICE CARDS */}
-                        <Box
-                            sx={{
-                                display: "grid",
-                                gridTemplateColumns: {
-                                    xs: "1fr",
-                                    sm: "repeat(2, 1fr)",
-                                    md: "repeat(3, 1fr)",
-                                },
-                                gap: {
-                                    xs: 2.5,
-                                    md: 3,
-                                },
-                            }}
-                        >
-                            {services.map((service) => (
-                                <Card
-                                    key={service.title}
-                                    elevation={0}
-                                    sx={{
-                                        height: "100%",
-                                        borderRadius: "18px",
-                                        border: `1px solid ${BORDER}`,
-                                        backgroundColor: "#FFFFFF",
-                                        transition: "all 0.3s ease",
-                                        "&:hover": {
-                                            transform: "translateY(-6px)",
-                                            borderColor:
-                                                "rgba(8, 102, 255, 0.35)",
-                                            boxShadow:
-                                                "0 18px 40px rgba(15, 23, 42, 0.08)",
-                                        },
-                                    }}
-                                >
-                                    <CardContent
-                                        sx={{
-                                            p: {
-                                                xs: 2.5,
-                                                md: 3,
-                                            },
-                                            "&:last-child": {
-                                                pb: {
-                                                    xs: 2.5,
-                                                    md: 3,
-                                                },
-                                            },
-                                        }}
-                                    >
-                                        <Box
-                                            sx={{
-                                                width: 52,
-                                                height: 52,
-                                                borderRadius: "14px",
-                                                backgroundColor: LIGHT_BLUE,
-                                                color: BLUE,
-                                                display: "flex",
-                                                alignItems: "center",
-                                                justifyContent: "center",
-                                                mb: 2.2,
-                                            }}
-                                        >
-                                            {service.icon}
-                                        </Box>
-
-                                        <Typography
-                                            sx={{
-                                                fontSize: {
-                                                    xs: 17,
-                                                    md: 18,
-                                                },
-                                                fontWeight: 700,
-                                                color: DARK,
-                                                mb: 1,
-                                            }}
-                                        >
-                                            {service.title}
-                                        </Typography>
-
-                                        <Typography
-                                            sx={{
-                                                fontSize: 13.5,
-                                                lineHeight: 1.75,
-                                                color: TEXT,
-                                            }}
-                                        >
-                                            {service.text}
-                                        </Typography>
-                                    </CardContent>
-                                </Card>
-                            ))}
-                        </Box>
-                    </Container>
+                  <Button
+                    component={motion.button}
+                    whileHover={{ scale: 1.03, y: -2 }}
+                    whileTap={{ scale: 0.97 }}
+                    variant="outlined"
+                    onClick={() => navigate("/what-we-buy")}
+                    sx={{
+                      px: 3,
+                      py: 1.25,
+                      borderRadius: "12px",
+                      borderColor: COLORS.border,
+                      backgroundColor: COLORS.white,
+                      color: COLORS.text,
+                      fontWeight: 600,
+                      textTransform: "none",
+                      fontSize: "14.5px",
+                      "&:hover": {
+                        borderColor: COLORS.primary,
+                        backgroundColor: COLORS.paleGreen,
+                      },
+                    }}
+                  >
+                    Explore What We Buy
+                  </Button>
                 </Box>
+              </Box>
+
+              {/* RIGHT 2x2 BENTO ECOSYSTEM CARDS */}
+              <Box
+                component={motion.div}
+                variants={stagger}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                sx={{
+                  display: "grid",
+                  gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)" },
+                  gap: 2,
+                }}
+              >
+                {bentoStats.map((item) => (
+                  <Box
+                    component={motion.div}
+                    key={item.title}
+                    variants={cardSpring}
+                    whileHover={{ y: -5 }}
+                    sx={{
+                      p: 2.6,
+                      borderRadius: "20px",
+                      backgroundColor: "rgba(255, 255, 255, 0.92)",
+                      backdropFilter: "blur(8px)",
+                      border: `1px solid ${COLORS.border}`,
+                      boxShadow: "0 10px 28px rgba(24, 61, 38, 0.05)",
+                      transition: "border-color 0.25s ease, box-shadow 0.25s ease",
+                      "&:hover": {
+                        borderColor: item.accent,
+                        boxShadow: `0 16px 34px ${item.accent}1E`,
+                      },
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        width: 48,
+                        height: 48,
+                        borderRadius: "14px",
+                        backgroundColor: item.bg,
+                        color: item.accent,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        mb: 1.8,
+                        "& svg": { fontSize: 24 },
+                      }}
+                    >
+                      {item.icon}
+                    </Box>
+
+                    <Typography
+                      sx={{
+                        fontSize: "16.5px",
+                        fontWeight: 600,
+                        color: COLORS.text,
+                        mb: 0.4,
+                      }}
+                    >
+                      {item.title}
+                    </Typography>
+
+                    <Typography
+                      sx={{
+                        fontSize: "13.5px",
+                        fontWeight: 400,
+                        color: COLORS.muted,
+                        lineHeight: 1.5,
+                      }}
+                    >
+                      {item.subtitle}
+                    </Typography>
+                  </Box>
+                ))}
+              </Box>
             </Box>
-        </ThemeProvider>
-    );
+          </Container>
+        </Box>
+
+        {/* =====================================================
+            2. WHO WE ARE — INTERACTIVE PILLAR TABS
+        ===================================================== */}
+        <Box
+          sx={{
+            width: "100%",
+            py: { xs: 5.5, sm: 7, md: 8.5 },
+            backgroundColor: COLORS.white,
+          }}
+        >
+          <Container
+            maxWidth="lg"
+            sx={{ px: { xs: 2.5, sm: 4, md: 6 } }}
+          >
+            <Box
+              component={motion.div}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeUp}
+              sx={{ textAlign: "center", mb: { xs: 3.5, md: 4.5 } }}
+            >
+              <Typography
+                sx={{
+                  fontSize: "12.5px",
+                  fontWeight: 600,
+                  color: COLORS.primary,
+                  letterSpacing: "1.8px",
+                  mb: 1,
+                }}
+              >
+                WHO WE ARE
+              </Typography>
+
+              <Typography
+                component="h2"
+                sx={{
+                  fontSize: { xs: "28px", sm: "36px", md: "42px" },
+                  lineHeight: 1.16,
+                  fontWeight: 700,
+                  letterSpacing: "-0.6px",
+                  color: COLORS.text,
+                  maxWidth: "680px",
+                  mx: "auto",
+                  mb: 1.5,
+                }}
+              >
+                A Simple Way to Give Electronics a Second Chance
+              </Typography>
+
+              <Typography
+                sx={{
+                  fontSize: { xs: "14.5px", sm: "16px" },
+                  fontWeight: 400,
+                  lineHeight: 1.75,
+                  color: COLORS.muted,
+                  maxWidth: "640px",
+                  mx: "auto",
+                }}
+              >
+                We make it easier for people to sell their unwanted electronic
+                devices—even when those devices are damaged, old, or no longer
+                working.
+              </Typography>
+            </Box>
+
+            {/* INTERACTIVE PILL SWITCHER */}
+            <Box sx={{ display: "flex", justifyContent: "center", mb: 3 }}>
+              <Box
+                sx={{
+                  display: "inline-flex",
+                  flexWrap: "wrap",
+                  justifyContent: "center",
+                  gap: 0.8,
+                  p: 0.7,
+                  borderRadius: "16px",
+                  backgroundColor: COLORS.surface,
+                  border: `1px solid ${COLORS.border}`,
+                }}
+              >
+                {pillarTabs.map((tab) => {
+                  const isActive = activePillar.key === tab.key;
+                  return (
+                    <Box
+                      key={tab.key}
+                      onClick={() => setActivePillar(tab)}
+                      sx={{
+                        position: "relative",
+                        px: { xs: 2, sm: 3 },
+                        py: 1,
+                        borderRadius: "12px",
+                        cursor: "pointer",
+                        userSelect: "none",
+                      }}
+                    >
+                      {isActive && (
+                        <Box
+                          component={motion.div}
+                          layoutId="aboutPillarTab"
+                          transition={{
+                            type: "spring",
+                            stiffness: 360,
+                            damping: 30,
+                          }}
+                          sx={{
+                            position: "absolute",
+                            inset: 0,
+                            borderRadius: "12px",
+                            backgroundColor: tab.accent,
+                            zIndex: 0,
+                          }}
+                        />
+                      )}
+                      <Typography
+                        sx={{
+                          position: "relative",
+                          zIndex: 1,
+                          fontSize: { xs: "13px", sm: "14px" },
+                          fontWeight: 600,
+                          color: isActive ? COLORS.white : COLORS.text,
+                          transition: "color 0.2s ease",
+                        }}
+                      >
+                        {tab.label}
+                      </Typography>
+                    </Box>
+                  );
+                })}
+              </Box>
+            </Box>
+
+            {/* ANIMATED ACTIVE PILLAR CARD */}
+            <AnimatePresence mode="wait">
+              <Box
+                key={activePillar.key}
+                component={motion.div}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -14 }}
+                transition={{ duration: 0.3 }}
+                sx={{
+                  borderRadius: "24px",
+                  background:
+                    "linear-gradient(135deg, #f6fcf8 0%, #eafaf0 100%)",
+                  border: `1.5px solid ${COLORS.border}`,
+                  borderLeft: `5px solid ${activePillar.accent}`,
+                  p: { xs: 3, sm: 4, md: 4.5 },
+                  display: "flex",
+                  flexDirection: { xs: "column", md: "row" },
+                  alignItems: { xs: "flex-start", md: "center" },
+                  justifyContent: "space-between",
+                  gap: 3,
+                }}
+              >
+                <Box sx={{ maxWidth: "660px" }}>
+                  <Typography
+                    sx={{
+                      fontSize: "12px",
+                      fontWeight: 600,
+                      letterSpacing: "1.4px",
+                      color: activePillar.accent,
+                      textTransform: "uppercase",
+                      mb: 0.8,
+                    }}
+                  >
+                    {activePillar.label}
+                  </Typography>
+
+                  <Typography
+                    sx={{
+                      fontSize: { xs: "20px", sm: "24px" },
+                      fontWeight: 600,
+                      color: COLORS.text,
+                      mb: 1,
+                    }}
+                  >
+                    {activePillar.heading}
+                  </Typography>
+
+                  <Typography
+                    sx={{
+                      fontSize: { xs: "14px", sm: "15.5px" },
+                      fontWeight: 400,
+                      lineHeight: 1.75,
+                      color: COLORS.muted,
+                    }}
+                  >
+                    {activePillar.body}
+                  </Typography>
+                </Box>
+
+                <Box
+                  sx={{
+                    px: 2.5,
+                    py: 1.5,
+                    borderRadius: "14px",
+                    backgroundColor: COLORS.white,
+                    border: `1px solid ${COLORS.border}`,
+                    flexShrink: 0,
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      fontSize: "13.5px",
+                      fontWeight: 600,
+                      color: activePillar.accent,
+                    }}
+                  >
+                    {activePillar.highlight}
+                  </Typography>
+                </Box>
+              </Box>
+            </AnimatePresence>
+          </Container>
+        </Box>
+
+       </Box>
+    </ThemeProvider>
+  );
 };
 
 export default About;

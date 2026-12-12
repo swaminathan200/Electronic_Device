@@ -1,3 +1,5 @@
+
+
 import React, { useEffect, useRef, useState } from "react";
 import {
   AppBar,
@@ -12,15 +14,27 @@ import {
   ListItem,
   ListItemButton,
   ListItemText,
+  Divider,
 } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
+import RecyclingIcon from "@mui/icons-material/Recycling";
 import { useNavigate, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 
-const BLUE = "#0867e8";
-const DARK = "#16213b";
+// ==================== ECO-LUXE THEME COLORS ====================
+const COLORS = {
+  primary: "#20a653",
+  emerald: "#168344",
+  teal: "#0d9488",
+  paleGreen: "#e9fbea",
+  surface: "#f5fff6",
+  white: "#ffffff",
+  text: "#183d26",
+  muted: "#55705e",
+  border: "rgba(32, 166, 83, 0.2)",
+};
 
 const Navigation = () => {
   const navigate = useNavigate();
@@ -32,10 +46,9 @@ const Navigation = () => {
   const menuItems = [
     { name: "Home", path: "/" },
     { name: "What We Buy", path: "/what-we-buy" },
-    { name: "Conditions We Accept", path: "/condition" },
+    { name: "Conditions We Accept", path: "/we-accept" },
     { name: "How It Works", path: "/how-it-works" },
     { name: "About Us", path: "/about" },
-
   ];
 
   useEffect(() => {
@@ -90,10 +103,10 @@ const Navigation = () => {
       <AnimatePresence>
         {showNavbar && (
           <motion.div
-            initial={{ y: -90, opacity: 0 }}
+            initial={{ y: -80, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -90, opacity: 0 }}
-            transition={{ duration: 0.45 }}
+            exit={{ y: -80, opacity: 0 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             style={{
               position: "fixed",
               top: 0,
@@ -106,9 +119,11 @@ const Navigation = () => {
               position="static"
               elevation={0}
               sx={{
-                backgroundColor: "#fff",
-                color: DARK,
-                boxShadow: "0 4px 18px rgba(0,0,0,0.04)",
+                backgroundColor: "rgba(255, 255, 255, 0.92)",
+                backdropFilter: "blur(12px)",
+                color: COLORS.text,
+                borderBottom: `1px solid ${COLORS.border}`,
+                boxShadow: "0 6px 24px rgba(24, 61, 38, 0.05)",
               }}
             >
               <Container
@@ -119,54 +134,76 @@ const Navigation = () => {
                   disableGutters
                   sx={{
                     minHeight: {
-                      xs: "62px !important",
-                      md: "68px !important",
+                      xs: "64px !important",
+                      md: "72px !important",
                     },
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "space-between",
                   }}
                 >
-                  {/* Desktop Logo */}
+                  {/* Desktop Brand Logo */}
                   <motion.div
-                    initial={{ opacity: 0, x: -20 }}
+                    initial={{ opacity: 0, x: -16 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.5 }}
+                    transition={{ duration: 0.45 }}
                   >
                     <Box
                       onClick={() => handleNavigate("/")}
                       sx={{
                         display: { xs: "none", md: "flex" },
-                        flexDirection: "column",
+                        alignItems: "center",
+                        gap: 1.2,
                         cursor: "pointer",
-                        minWidth: "180px",
+                        minWidth: "185px",
                       }}
                     >
-                      <Typography
+                      <Box
                         sx={{
-                          fontSize: "38px",
+                          width: 38,
+                          height: 38,
+                          borderRadius: "11px",
+                          background: `linear-gradient(135deg, ${COLORS.emerald} 0%, ${COLORS.primary} 100%)`,
+                          color: COLORS.white,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          boxShadow: "0 6px 14px rgba(32, 166, 83, 0.22)",
+                        }}
+                      >
+                        <RecyclingIcon sx={{ fontSize: 21 }} />
+                      </Box>
+
+                      <Box sx={{ display: "flex", flexDirection: "column" }}>
+                        <Typography
+                          sx={{
+
+                            fontSize: "38px",
                           fontWeight: 800,
                           letterSpacing: "-2px",
                           lineHeight: 0.85,
-                          color: BLUE,
-                        }}
-                      >
-                        Bismi
-                        <Box component="span" sx={{ color: DARK }}>
-                          scrap
-                        </Box>
-                      </Typography>
+            
+                            color: COLORS.text,
+                          }}
+                        >
+                          Bismi
+                          <Box component="span" sx={{ color: COLORS.primary }}>
+                            Scrap
+                          </Box>
+                        </Typography>
 
-                      <Typography
-                        sx={{
-                          fontSize: "9px",
-                          fontWeight: 700,
-                          color: DARK,
-                          mt: 0.7,
-                        }}
-                      >
-                        Devices Get A Second Life
-                      </Typography>
+                        <Typography
+                          sx={{
+                            fontSize: "10px",
+                            fontWeight: 500,
+                            letterSpacing: "0.4px",
+                            color: COLORS.muted,
+                            mt: 0.35,
+                          }}
+                        >
+                          Devices Get A Second Life
+                        </Typography>
+                      </Box>
                     </Box>
                   </motion.div>
 
@@ -183,36 +220,54 @@ const Navigation = () => {
                       onClick={() => handleNavigate("/")}
                       sx={{
                         display: "flex",
-                        flexDirection: "column",
+                        alignItems: "center",
+                        gap: 1,
                         cursor: "pointer",
                       }}
                     >
-                      <Typography
+                      <Box
                         sx={{
-                          fontSize: { xs: "27px", sm: "32px" },
-                          fontWeight: 800,
-                          letterSpacing: "-2px",
-                          lineHeight: 0.85,
-                          color: BLUE,
+                          width: 32,
+                          height: 32,
+                          borderRadius: "9px",
+                          background: `linear-gradient(135deg, ${COLORS.emerald} 0%, ${COLORS.primary} 100%)`,
+                          color: COLORS.white,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
                         }}
                       >
-                        Bismi
-                        <Box component="span" sx={{ color: DARK }}>
-                          scrap
-                        </Box>
-                      </Typography>
+                        <RecyclingIcon sx={{ fontSize: 18 }} />
+                      </Box>
 
-                      <Typography
-                        sx={{
-                          fontSize: { xs: "9.5px", sm: "9.5px" },
-                          fontWeight: 700,
-                          color: DARK,
-                          mt: 0.7,
-                          whiteSpace: "nowrap",
-                        }}
-                      >
-                        Devices Get A Second Life
-                      </Typography>
+                      <Box sx={{ display: "flex", flexDirection: "column" }}>
+                        <Typography
+                          sx={{
+                            fontSize: { xs: "21px", sm: "24px" },
+                            fontWeight: 700,
+                            letterSpacing: "-0.6px",
+                            lineHeight: 1,
+                            color: COLORS.text,
+                          }}
+                        >
+                          Bismi
+                          <Box component="span" sx={{ color: COLORS.primary }}>
+                            Scrap
+                          </Box>
+                        </Typography>
+
+                        <Typography
+                          sx={{
+                            fontSize: "9px",
+                            fontWeight: 500,
+                            color: COLORS.muted,
+                            mt: 0.3,
+                            whiteSpace: "nowrap",
+                          }}
+                        >
+                          Devices Get A Second Life
+                        </Typography>
+                      </Box>
                     </Box>
 
                     <Box
@@ -227,17 +282,17 @@ const Navigation = () => {
                         variant="contained"
                         sx={{
                           textTransform: "none",
-                          backgroundColor: BLUE,
-                          color: "#fff",
-                          fontSize: { xs: "11px", sm: "12px" },
+                          background: `linear-gradient(120deg, ${COLORS.emerald} 0%, ${COLORS.primary} 100%)`,
+                          color: COLORS.white,
+                          fontSize: "12px",
                           fontWeight: 600,
                           borderRadius: "10px",
-                          px: { xs: 1.5, sm: 2 },
-                          py: 1,
+                          px: 1.6,
+                          py: 0.85,
                           minWidth: "auto",
-                          boxShadow: "none",
+                          boxShadow: "0 6px 14px rgba(32, 166, 83, 0.2)",
                           "&:hover": {
-                            backgroundColor: "#075bd6",
+                            background: `linear-gradient(120deg, ${COLORS.primary} 0%, ${COLORS.teal} 100%)`,
                           },
                         }}
                       >
@@ -246,15 +301,17 @@ const Navigation = () => {
 
                       <IconButton
                         onClick={() => setOpen(true)}
+                        aria-label="Open menu"
                         sx={{
-                          color: DARK,
-                          width: 42,
-                          height: 42,
+                          color: COLORS.text,
+                          width: 40,
+                          height: 40,
                           borderRadius: "10px",
-                          backgroundColor: "#f7faff",
+                          backgroundColor: COLORS.surface,
+                          border: `1px solid ${COLORS.border}`,
                           "&:hover": {
-                            backgroundColor: "#f1f7ff",
-                            color: BLUE,
+                            backgroundColor: COLORS.paleGreen,
+                            color: COLORS.primary,
                           },
                         }}
                       >
@@ -269,9 +326,9 @@ const Navigation = () => {
                       display: { xs: "none", md: "flex" },
                       alignItems: "center",
                       justifyContent: "center",
-                      gap: { md: 1.5, lg: 2.5 },
+                      gap: { md: 1, lg: 1.8 },
                       flex: 1,
-                      ml: 4,
+                      ml: 3,
                     }}
                   >
                     {menuItems.map((item) => {
@@ -284,60 +341,70 @@ const Navigation = () => {
                           sx={{
                             position: "relative",
                             textTransform: "none",
-                            fontSize: "12px",
+                            fontSize: "13.5px",
                             fontWeight: isActive ? 600 : 500,
-                            color: isActive ? BLUE : "#101d3a",
-                            px: 1,
-                            py: 0.8,
-                            borderRadius: "18px",
-                            backgroundColor: isActive
-                              ? "#f1f7ff"
-                              : "transparent",
+                            color: isActive ? COLORS.emerald : COLORS.text,
+                            px: 1.8,
+                            py: 0.9,
+                            borderRadius: "12px",
+                            backgroundColor: "transparent",
+                            transition: "color 0.2s ease",
                             "&:hover": {
-                              backgroundColor: "#f1f7ff",
-                              color: BLUE,
-                            },
-                            "&::after": {
-                              content: '""',
-                              position: "absolute",
-                              bottom: 4,
-                              left: "50%",
-                              width: isActive ? "55%" : "0%",
-                              height: "2px",
-                              backgroundColor: BLUE,
-                              transform: "translateX(-50%)",
-                              transition: "width 0.3s ease",
-                            },
-                            "&:hover::after": {
-                              width: "55%",
+                              backgroundColor: COLORS.surface,
+                              color: COLORS.primary,
                             },
                           }}
                         >
-                          {item.name}
+                          {isActive && (
+                            <Box
+                              component={motion.span}
+                              layoutId="activeNavPill"
+                              transition={{
+                                type: "spring",
+                                stiffness: 360,
+                                damping: 28,
+                              }}
+                              sx={{
+                                position: "absolute",
+                                inset: 0,
+                                borderRadius: "12px",
+                                backgroundColor: COLORS.paleGreen,
+                                border: `1px solid ${COLORS.border}`,
+                                zIndex: 0,
+                              }}
+                            />
+                          )}
+                          <Box component="span" sx={{ position: "relative", zIndex: 1 }}>
+                            {item.name}
+                          </Box>
                         </Button>
                       );
                     })}
                   </Box>
 
-                  {/* Desktop Contact */}
+                  {/* Desktop Contact CTA */}
                   <Button
+                    component={motion.button}
+                    whileHover={{ y: -2, scale: 1.02 }}
+                    whileTap={{ scale: 0.97 }}
                     onClick={() => handleNavigate("/contact")}
                     variant="contained"
-                    endIcon={<ArrowForwardIcon />}
+                    endIcon={<ArrowForwardIcon sx={{ fontSize: 16 }} />}
                     sx={{
                       display: { xs: "none", md: "flex" },
                       textTransform: "none",
-                      backgroundColor: BLUE,
-                      color: "#fff",
-                      fontSize: "12px",
+                      background: `linear-gradient(120deg, ${COLORS.emerald} 0%, ${COLORS.primary} 100%)`,
+                      color: COLORS.white,
+                      fontSize: "13.5px",
                       fontWeight: 600,
-                      borderRadius: "11px",
+                      borderRadius: "12px",
                       px: 2.5,
-                      py: 1.3,
-                      minWidth: "108px",
-                      boxShadow: "none",
+                      py: 1.15,
+                      minWidth: "122px",
+                      boxShadow: "0 8px 18px rgba(32, 166, 83, 0.22)",
                       "&:hover": {
-                        backgroundColor: "#075bd6",
+                        background: `linear-gradient(120deg, ${COLORS.primary} 0%, ${COLORS.teal} 100%)`,
+                        boxShadow: "0 12px 22px rgba(32, 166, 83, 0.28)",
                       },
                     }}
                   >
@@ -355,13 +422,14 @@ const Navigation = () => {
         anchor="right"
         open={open}
         onClose={handleCloseDrawer}
-        transitionDuration={400}
+        transitionDuration={350}
         PaperProps={{
           sx: {
             width: { xs: "82%", sm: "320px" },
-            backgroundColor: "#fff",
-            borderRadius: "18px 0 0 18px",
-            boxShadow: "-10px 0 40px rgba(0,0,0,0.15)",
+            backgroundColor: COLORS.white,
+            borderLeft: `1px solid ${COLORS.border}`,
+            borderRadius: "20px 0 0 20px",
+            boxShadow: "-12px 0 36px rgba(24, 61, 38, 0.12)",
           },
         }}
       >
@@ -372,33 +440,40 @@ const Navigation = () => {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderBottom: "1px solid #edf1f5",
+            backgroundColor: COLORS.surface,
+            borderBottom: `1px solid ${COLORS.border}`,
           }}
         >
-          <Typography
-            onClick={() => handleNavigate("/")}
-            sx={{
-              fontSize: "24px",
-              fontWeight: 800,
-              letterSpacing: "-1.5px",
-              color: BLUE,
-              cursor: "pointer",
-            }}
-          >
-            Re
-            <Box component="span" sx={{ color: DARK }}>
-              Tech
-            </Box>
-          </Typography>
+          <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+            <RecyclingIcon sx={{ color: COLORS.primary, fontSize: 22 }} />
+            <Typography
+              onClick={() => handleNavigate("/")}
+              sx={{
+                fontSize: "21px",
+                fontWeight: 700,
+                letterSpacing: "-0.5px",
+                color: COLORS.text,
+                cursor: "pointer",
+              }}
+            >
+              Bismi
+              <Box component="span" sx={{ color: COLORS.primary }}>
+                Scrap
+              </Box>
+            </Typography>
+          </Box>
 
           <IconButton
             onClick={handleCloseDrawer}
+            aria-label="Close menu"
             sx={{
-              color: DARK,
+              color: COLORS.text,
               borderRadius: "10px",
+              backgroundColor: COLORS.white,
+              border: `1px solid ${COLORS.border}`,
               "&:hover": {
-                backgroundColor: "#f1f7ff",
-                color: BLUE,
+                backgroundColor: COLORS.paleGreen,
+                color: COLORS.primary,
               },
             }}
           >
@@ -411,38 +486,28 @@ const Navigation = () => {
             const isActive = location.pathname === item.path;
 
             return (
-              <ListItem key={item.name} disablePadding sx={{ mb: 0.6 }}>
+              <ListItem key={item.name} disablePadding sx={{ mb: 0.7 }}>
                 <ListItemButton
                   onClick={() => handleNavigate(item.path)}
                   sx={{
-                    position: "relative",
                     borderRadius: "12px",
-                    py: 1.3,
+                    py: 1.25,
                     px: 2,
-                    backgroundColor: isActive
-                      ? "#f1f7ff"
-                      : "transparent",
+                    backgroundColor: isActive ? COLORS.paleGreen : "transparent",
+                    border: isActive
+                      ? `1px solid ${COLORS.border}`
+                      : "1px solid transparent",
                     "&:hover": {
-                      backgroundColor: "#f1f7ff",
-                    },
-                    "&::before": {
-                      content: '""',
-                      position: "absolute",
-                      left: 0,
-                      top: "15%",
-                      width: "3px",
-                      height: isActive ? "70%" : 0,
-                      borderRadius: "0 5px 5px 0",
-                      backgroundColor: BLUE,
+                      backgroundColor: COLORS.surface,
                     },
                   }}
                 >
                   <ListItemText
                     primary={item.name}
                     primaryTypographyProps={{
-                      fontSize: "14px",
+                      fontSize: "14.5px",
                       fontWeight: isActive ? 600 : 500,
-                      color: isActive ? BLUE : DARK,
+                      color: isActive ? COLORS.emerald : COLORS.text,
                     }}
                   />
                 </ListItemButton>
@@ -450,9 +515,32 @@ const Navigation = () => {
             );
           })}
         </List>
+
+        <Divider sx={{ borderColor: COLORS.border, mx: 2, my: 1 }} />
+
+        <Box sx={{ px: 2, pt: 1.5 }}>
+          <Button
+            fullWidth
+            variant="contained"
+            endIcon={<ArrowForwardIcon />}
+            onClick={() => handleNavigate("/contact")}
+            sx={{
+              textTransform: "none",
+              background: `linear-gradient(120deg, ${COLORS.emerald} 0%, ${COLORS.primary} 100%)`,
+              color: COLORS.white,
+              fontSize: "14px",
+              fontWeight: 600,
+              borderRadius: "12px",
+              py: 1.3,
+              boxShadow: "0 8px 18px rgba(32, 166, 83, 0.22)",
+            }}
+          >
+            Schedule Pickup
+          </Button>
+        </Box>
       </Drawer>
 
-      <Box sx={{ height: { xs: "62px", sm: "66px", md: "68px" } }} />
+      <Box sx={{ height: { xs: "64px", md: "72px" } }} />
     </>
   );
 };

@@ -9,11 +9,12 @@ import Footer from "./Components/Footer";
 
 const Home = lazy(() => import("./Components/Home"));
 const WhatWeBuy = lazy(() => import("./Components/WhatWeBuy"));
-const Condition = lazy(() => import("./Components/Condition"));
+
 const Weaccept = lazy(() => import("./Components/Weaccept"));
 const HowItWork = lazy(() => import("./Components/HowItWork"));
 const About = lazy(() => import("./Components/About"));
 const Contact = lazy(() => import("./Components/Contact"));
+const Product = lazy(() => import("./Components/Product"));
 
 // ============================================================
 // LOADING COMPONENT
@@ -51,12 +52,14 @@ const App = () => {
       <Suspense fallback={<Loading />}>
         <Routes>
           <Route path="/" element={<Home />} />
+             <Route path="/product" element={<Product />} />
           <Route path="/what-we-buy" element={<WhatWeBuy />} />
-          <Route path="/condition" element={<Condition />} />
+       
           <Route path="/we-accept" element={<Weaccept />} />
           <Route path="/how-it-works" element={<HowItWork />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
+       
         </Routes>
       </Suspense>
 

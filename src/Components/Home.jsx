@@ -1,739 +1,770 @@
+
 import React from "react";
-import { Box, Container, Typography } from "@mui/material";
-import VerifiedUserOutlinedIcon from "@mui/icons-material/VerifiedUserOutlined";
-import SpaOutlinedIcon from "@mui/icons-material/SpaOutlined";
+
+import {
+  Box,
+  Container,
+  Typography,
+  Button,
+} from "@mui/material";
+
+import RecyclingOutlinedIcon from "@mui/icons-material/RecyclingOutlined";
 import DevicesOutlinedIcon from "@mui/icons-material/DevicesOutlined";
-import ThumbUpAltOutlinedIcon from "@mui/icons-material/ThumbUpAltOutlined";
-import WorkspacePremiumOutlinedIcon from "@mui/icons-material/WorkspacePremiumOutlined";
-import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
+import VerifiedUserOutlinedIcon from "@mui/icons-material/VerifiedUserOutlined";
+import TrendingUpOutlinedIcon from "@mui/icons-material/TrendingUpOutlined";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import EnergySavingsLeafOutlinedIcon from "@mui/icons-material/EnergySavingsLeafOutlined";
+import HandshakeOutlinedIcon from "@mui/icons-material/HandshakeOutlined";
+
 import { motion } from "framer-motion";
-import HowItWork from "./HowItWork";
+
 import WhatWeBuy from "./WhatWeBuy";
-import Condition from "./Condition";
+
+import HowItWork from "./HowItWork";
 import About from "./About";
 import Contact from "./Contact";
-
+import Product from "./Product";
+import Weaccept from "./Weaccept";
 const Home = () => {
-  const features = [
-    { icon: <VerifiedUserOutlinedIcon />, text: "Fair Value" },
-    { icon: <VerifiedUserOutlinedIcon />, text: "Hassle-Free" },
-    { icon: <SpaOutlinedIcon />, text: "Eco-Friendly" },
-  ];
-
+  // STATISTICS DATA
   const stats = [
-    { icon: <DevicesOutlinedIcon />, number: "10K+", text: "Devices Collected" },
-    { icon: <ThumbUpAltOutlinedIcon />, number: "5K+", text: "Happy Customers" },
-    { icon: <WorkspacePremiumOutlinedIcon />, number: "90%+", text: "Devices Reused" },
-    { icon: <LocationOnOutlinedIcon />, number: "100+", text: "Cities Served" },
-  ];
-
-  const devices = [
-    { image: "/images/home/Laptops.png", title: "Laptops" },
-    { image: "/images/home/Desktops.png", title: "Desktops" },
-    { image: "/images/home/Monitors.png", title: "Monitors" },
-    { image: "/images/home/Mobiles.png", title: "Mobiles" },
-    { image: "/images/home/Printers.png", title: "Printers" },
-    { image: "/images/home/Hdd.png", title: "HDD / SSD" },
     {
-      image: "/images/home/Parts.png",
-      title: (
-        <>
-          Computer
-          <br />
-          Parts
-        </>
-      ),
+      number: "10K+",
+      label: "Electronic Devices Collected",
+      icon: <DevicesOutlinedIcon />,
     },
     {
-      image: "/images/home/others.png",
-      title: (
-        <>
-          Other
-          <br />
-          Electronics
-        </>
-      ),
+      number: "5K+",
+      label: "Satisfied Customers",
+      icon: <HandshakeOutlinedIcon />,
+    },
+    {
+      number: "90%+",
+      label: "Devices Reused",
+      icon: <RecyclingOutlinedIcon />,
+    },
+    {
+      number: "100+",
+      label: "Cities Covered",
+      icon: <TrendingUpOutlinedIcon />,
     },
   ];
 
+  // ANIMATION
   const fadeUp = {
-    hidden: { opacity: 0, y: 35 },
+    hidden: {
+      opacity: 0,
+      y: 30,
+    },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
+      transition: {
+        duration: 0.7,
+        ease: [0.22, 1, 0.36, 1],
+      },
     },
   };
 
   const stagger = {
     hidden: {},
     visible: {
-      transition: { staggerChildren: 0.12 },
+      transition: {
+        staggerChildren: 0.12,
+      },
     },
   };
 
   return (
-    <>
-      <Box sx={{ width: "100%", overflow: "hidden", backgroundColor: "#fff" }}>
-        {/* HERO */}
+    <Box
+      sx={{
+        width: "100%",
+        maxWidth: "100%",
+        overflowX: "hidden",
+        background: "#ffffff",
+        boxSizing: "border-box",
+
+        "& *, & *::before, & *::after": {
+          boxSizing: "border-box",
+        },
+      }}
+    >
+      {/* ================= HERO SECTION ================= */}
+
+      <Box
+        sx={{
+          position: "relative",
+          width: "100%",
+          minHeight: {
+            xs: "auto",
+            lg: "680px",
+          },
+          display: "flex",
+          alignItems: "center",
+          background: "#071b15",
+          overflow: "hidden",
+          py: {
+            xs: 5,
+            sm: 6,
+            md: 7,
+            lg: 0,
+          },
+        }}
+      >
+        {/* BACKGROUND VIDEO */}
+
         <Box
-          component={motion.div}
-          initial="hidden"
-          animate="visible"
+          component="video"
+          autoPlay
+          loop
+          muted
+          playsInline
+          src="/images/home/chipvedio.mp4"
           sx={{
+            position: "absolute",
+            inset: 0,
             width: "100%",
-            minHeight: {
-              xs: "500px",
-              sm: "430px",
-              md: "360px",
-              lg: "400px",
-            },
-            backgroundColor: "#eef8ff",
+            height: "100%",
+            objectFit: "cover",
+            zIndex: 0,
+          }}
+        />
+
+        {/* VIDEO OVERLAY */}
+
+        <Box
+          sx={{
+            position: "absolute",
+            inset: 0,
+            background: `
+              linear-gradient(
+                90deg,
+                rgba(4, 22, 15, 0.5) 0%,
+                rgba(4, 22, 15, 0.51) 50%,
+                rgba(4, 22, 15, 0.56) 100%
+              )
+            `,
+            zIndex: 1,
+          }}
+        />
+
+        {/* HERO CONTENT CONTAINER */}
+
+        <Container
+          maxWidth="xl"
+          sx={{
             position: "relative",
-            overflow: "hidden",
+            zIndex: 2,
+            width: "100%",
+            px: {
+              xs: 2,
+              sm: 3,
+              md: 4,
+              lg: 5,
+            },
+            py: {
+              xs: 2,
+              sm: 3,
+              lg: 7,
+            },
           }}
         >
-          <Container
-            maxWidth={false}
-            disableGutters
-            sx={{ width: "100%", height: "100%", position: "relative" }}
+          {/* RESPONSIVE TWO COLUMN LAYOUT */}
+
+          <Box
+            sx={{
+              display: "grid",
+
+              gridTemplateColumns: {
+                xs: "minmax(0, 1fr)",
+                lg: "minmax(0, 1fr) minmax(340px, 430px)",
+              },
+
+              alignItems: "center",
+
+              gap: {
+                xs: 5,
+                sm: 5,
+                md: 6,
+                lg: 7,
+              },
+
+              width: "100%",
+            }}
           >
+            {/* ================= LEFT CONTENT ================= */}
+
             <Box
               sx={{
-                minHeight: {
-                  xs: "500px",
-                  sm: "430px",
-                  md: "360px",
-                  lg: "400px",
-                },
                 width: "100%",
-                height: "100%",
-                display: "flex",
-                alignItems: { xs: "flex-start", sm: "center" },
-                position: "relative",
+                maxWidth: {
+                  xs: "100%",
+                  lg: "720px",
+                },
               }}
             >
-              {/* LEFT CONTENT */}
-              <Box
-                sx={{
-                  width: { xs: "100%", sm: "65%", md: "63%", lg: "60%" },
-                  position: "relative",
-                  zIndex: 5,
-                  pl: { xs: 2.5, sm: 4, md: 6, lg: 10 },
-                  pr: { xs: 2.5, sm: 2, md: 2, lg: 0 },
-                  pt: { xs: 2, sm: 0 },
-                  boxSizing: "border-box",
-                }}
+              <motion.div
+                variants={stagger}
+                initial="hidden"
+                animate="visible"
               >
+                {/* TOP LABEL */}
+
                 <motion.div variants={fadeUp}>
-                  <Typography
+                  <Box
                     sx={{
-                      fontSize: { xs: "12px", sm: "11px", md: "12px" },
-                      fontWeight: 700,
-                      color: "#3d6c8e",
-                      letterSpacing: "1px",
-                      mb: { xs: 1.2, sm: 1.8 },
-                      whiteSpace: "nowrap",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 1,
+                      px: 2,
+                      py: 1,
+                      borderRadius: "30px",
+                      border: "1px solid rgba(131,255,156,0.3)",
+                      background: "rgba(131,255,156,0.08)",
+                      mb: 3,
                     }}
                   >
-                    BUY&nbsp; • &nbsp;RECYCLE&nbsp; • &nbsp;REUSE
-                  </Typography>
+                    <RecyclingOutlinedIcon
+                      sx={{
+                        color: "#83ff9c",
+                        fontSize: 19,
+                      }}
+                    />
+
+                    <Typography
+                      sx={{
+                        fontSize: {
+                          xs: "9px",
+                          sm: "10px",
+                          md: "11px",
+                        },
+                        letterSpacing: {
+                          xs: "1px",
+                          sm: "1.5px",
+                          md: "2px",
+                        },
+                        color: "#a5ffb7",
+                        fontWeight: 600,
+                      }}
+                    >
+                      SUSTAINABLE ELECTRONICS SOLUTIONS
+                    </Typography>
+                  </Box>
                 </motion.div>
+
+                {/* MAIN HEADING */}
 
                 <motion.div variants={fadeUp}>
                   <Typography
                     component="h1"
                     sx={{
                       fontSize: {
-                        xs: "41px",
-                        sm: "50px",
-                        md: "59px",
-                        lg: "65px",
+                        xs: "clamp(35px, 9vw, 44px)",
+                        sm: "clamp(48px, 7vw, 60px)",
+                        md: "68px",
+                        lg: "70px",
+                        xl: "80px",
                       },
-                      fontWeight: 800,
-                      lineHeight: 0.98,
+                      fontWeight: 600,
+                      lineHeight: 1.12,
                       letterSpacing: {
-                        xs: "-2px",
-                        sm: "-2.5px",
-                        md: "-3px",
+                        xs: "-1px",
+                        sm: "-1.5px",
+                        md: "-2px",
                       },
-                      color: "#102542",
-                      whiteSpace: "nowrap",
+                      overflowWrap: "break-word",
+                      color: "#ffffff",
                     }}
                   >
-                    Old Devices.
+                    Give Your Old Tech
+
+                    <Box
+                      component="span"
+                      sx={{
+                        display: "block",
+                        color: "#83ff9c",
+                      }}
+                    >
+                      A New Purpose.
+                    </Box>
                   </Typography>
                 </motion.div>
 
-                <motion.div variants={fadeUp}>
-                  <Typography
-                    component="h2"
-                    sx={{
-                      fontSize: {
-                        xs: "41px",
-                        sm: "50px",
-                        md: "59px",
-                        lg: "65px",
-                      },
-                      fontWeight: 800,
-                      lineHeight: 1,
-                      letterSpacing: {
-                        xs: "-2px",
-                        sm: "-2.5px",
-                        md: "-3px",
-                      },
-                      color: "#0867e8",
-                      mb: { xs: 1.8, sm: 2.8 },
-                      whiteSpace: "nowrap",
-                    }}
-                  >
-                    New Impact.
-                  </Typography>
-                </motion.div>
+                {/* DESCRIPTION */}
 
                 <motion.div variants={fadeUp}>
                   <Typography
                     sx={{
+                      mt: {
+                        xs: 2,
+                        sm: 3,
+                      },
+                      maxWidth: "610px",
                       fontSize: {
-                        xs: "14px",
-                        sm: "13px",
-                        md: "14px",
-                        lg: "15px",
+                        xs: "13px",
+                        sm: "14px",
+                        md: "16px",
                       },
-                      lineHeight: 1.55,
-                      color: "#50677d",
-                      maxWidth: {
-                        xs: "100%",
-                        sm: "500px",
-                        md: "560px",
-                        lg: "590px",
-                      },
-                      mb: { xs: 0, sm: 3 },
+                      lineHeight: 1.9,
+                      color: "rgba(255,255,255,0.72)",
+                      fontWeight: 400,
                     }}
                   >
-                    We buy damaged, broken and non-working electronic devices
-                    and give them a second life. Safe for you. Better for the
-                    planet.
+                    Every unused electronic device has the potential
+                    for a second life. We help individuals and businesses
+                    sell, reuse and recycle old, damaged and unwanted
+                    electronics through a simple and responsible process.
                   </Typography>
                 </motion.div>
 
-                <motion.div
-                  variants={stagger}
-                  initial="hidden"
-                  animate="visible"
-                >
+                {/* BUTTONS */}
+
+                <motion.div variants={fadeUp}>
                   <Box
                     sx={{
                       display: "flex",
-                      alignItems: "center",
-                      gap: { xs: 1.5, sm: 3.5, md: 4 },
+
+                      flexDirection: {
+                        xs: "column",
+                        sm: "row",
+                      },
+
+                      alignItems: {
+                        xs: "stretch",
+                        sm: "center",
+                      },
+
                       flexWrap: "wrap",
-                      maxWidth: { xs: "100%", sm: "600px" },
+                      gap: 1.5,
+
+                      mt: {
+                        xs: 3,
+                        sm: 4,
+                      },
+
+                      width: {
+                        xs: "100%",
+                        sm: "auto",
+                      },
                     }}
                   >
-                    {features.map((feature) => (
-                      <motion.div
-                        key={feature.text}
-                        variants={fadeUp}
-                        whileHover={{ y: -4, scale: 1.04 }}
-                        transition={{ duration: 0.25 }}
+                    <Button
+                      href="/product"
+                      endIcon={<ArrowForwardIcon />}
+                      sx={{
+                        px: { xs: 2.5, sm: 3.5 },
+                        py: 1.5,
+                        width: { xs: "100%", sm: "auto" },
+                        borderRadius: "7px",
+                        background: "#83ff9c",
+                        color: "#10251b",
+                        fontSize: "14px",
+                        fontWeight: 700,
+                        textTransform: "none",
+                        transition: "0.3s",
+
+                        "&:hover": {
+                          background: "#6de98a",
+                          transform: "translateY(-3px)",
+                          boxShadow: "0 8px 20px rgba(131,255,156,0.3)",
+                        },
+                      }}
+                    >
+                      Explore Devices
+                    </Button>
+
+                    <Button
+                      href="/how-it-works"
+                      endIcon={<ArrowForwardIcon />}
+                      sx={{
+                        px: {
+                          xs: 2.5,
+                          sm: 3.5,
+                        },
+                        py: 1.5,
+
+                        width: {
+                          xs: "100%",
+                          sm: "auto",
+                        },
+
+                        borderRadius: "7px",
+                        border: "1px solid rgba(255,255,255,0.35)",
+                        color: "#ffffff",
+                        fontSize: "14px",
+                        fontWeight: 500,
+                        textTransform: "none",
+
+                        "&:hover": {
+                          borderColor: "#83ff9c",
+                          color: "#83ff9c",
+                          background: "rgba(131,255,156,0.06)",
+                        },
+                      }}
+                    >
+                      How It Works
+                    </Button>
+                  </Box>
+                </motion.div>
+
+                {/* TRUST POINTS */}
+
+                <motion.div variants={fadeUp}>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexWrap: "wrap",
+
+                      gap: {
+                        xs: 1.5,
+                        sm: 2.5,
+                        md: 3.5,
+                      },
+
+                      mt: {
+                        xs: 3.5,
+                        sm: 5,
+                      },
+                    }}
+                  >
+                    {[
+                      "Fair Pricing",
+                      "Secure Handling",
+                      "Eco Friendly",
+                    ].map((item) => (
+                      <Box
+                        key={item}
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: 1,
+                        }}
                       >
-                        <Box
+                        <VerifiedUserOutlinedIcon
                           sx={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: 0.9,
-                            flexShrink: 0,
+                            fontSize: 17,
+                            color: "#83ff9c",
+                          }}
+                        />
+
+                        <Typography
+                          sx={{
+                            color: "#ffffff",
+                            fontSize: "12px",
+                            fontWeight: 500,
                           }}
                         >
-                          <Box
-                            sx={{
-                              width: { xs: 30, md: 30 },
-                              height: { xs: 30, md: 30 },
-                              borderRadius: "50%",
-                              backgroundColor: "#e2f3ff",
-                              display: "flex",
-                              alignItems: "center",
-                              justifyContent: "center",
-                              color: "#0874ca",
-                              flexShrink: 0,
-                              "& svg": {
-                                fontSize: { xs: 17, md: 17 },
-                              },
-                            }}
-                          >
-                            {feature.icon}
-                          </Box>
-
-                          <Typography
-                            sx={{
-                              fontSize: {
-                                xs: "12px",
-                                sm: "11px",
-                                md: "12px",
-                              },
-                              fontWeight: 700,
-                              color: "#30465c",
-                              whiteSpace: "nowrap",
-                            }}
-                          >
-                            {feature.text}
-                          </Typography>
-                        </Box>
-                      </motion.div>
+                          {item}
+                        </Typography>
+                      </Box>
                     ))}
                   </Box>
                 </motion.div>
-              </Box>
-
-              {/* DESKTOP HERO IMAGE */}
-              <motion.div
-                initial={{ opacity: 0, x: 80, scale: 1.03 }}
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                transition={{ duration: 1, delay: 0.25 }}
-                style={{
-                  position: "absolute",
-                  top: 0,
-                  right: 0,
-                  bottom: 0,
-                  width: "52%",
-                  zIndex: 2,
-                }}
-              >
-                <Box
-                  sx={{
-                    width: "100%",
-                    height: "100%",
-                    display: { xs: "none", sm: "block" },
-                    backgroundImage: `
-                      linear-gradient(
-                        90deg,
-                        #eef8ff 0%,
-                        rgba(238,248,255,0.98) 6%,
-                        rgba(238,248,255,0.85) 13%,
-                        rgba(238,248,255,0.55) 21%,
-                        rgba(238,248,255,0.25) 30%,
-                        rgba(238,248,255,0) 42%
-                      ),
-                      url("/images/home/hero.png")
-                    `,
-                    backgroundSize: "100% 100%, cover",
-                    backgroundPosition: "left center, right center",
-                    backgroundRepeat: "no-repeat",
-                  }}
-                />
-              </motion.div>
-
-              {/* RIGHT TEXT */}
-              <motion.div
-                initial={{ opacity: 0, y: -25, rotate: -5 }}
-                animate={{ opacity: 1, y: 0, rotate: -5 }}
-                transition={{ duration: 0.8, delay: 0.8 }}
-                style={{
-                  position: "absolute",
-                  right: "25px",
-                  top: "48px",
-                  zIndex: 10,
-                }}
-              >
-                <Box
-                  sx={{
-                    display: { xs: "none", sm: "block" },
-                    px: 1.5,
-                    py: 1,
-                    borderRadius: "12px",
-                    background: `
-                      linear-gradient(
-                        90deg,
-                        rgba(255,255,255,0.95) 0%,
-                        rgba(255,255,255,0.78) 45%,
-                        rgba(255,255,255,0.25) 80%,
-                        rgba(255,255,255,0) 100%
-                      )
-                    `,
-                  }}
-                >
-                  <Typography
-                    sx={{
-                      fontSize: { sm: "13px", md: "15px", lg: "16px" },
-                      fontWeight: 700,
-                      fontStyle: "italic",
-                      lineHeight: 1.08,
-                      color: "#17263c",
-                      textAlign: "center",
-                      whiteSpace: "nowrap",
-                      textShadow: "0 1px 2px rgba(255,255,255,0.7)",
-                    }}
-                  >
-                    Don't
-                    <br />
-                    Throw Away
-                    <br />
-                    Upgrade
-                    <br />
-                    Tomorrow
-                  </Typography>
-                </Box>
-              </motion.div>
-
-              {/* MOBILE IMAGE */}
-              <motion.div
-                initial={{ opacity: 0, y: 50 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.9, delay: 0.45 }}
-                style={{
-                  position: "absolute",
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                }}
-              >
-                <Box
-                  sx={{
-                    display: { xs: "block", sm: "none" },
-                    width: "100%",
-                    height: "220px",
-                    backgroundImage: `
-                      linear-gradient(
-                        180deg,
-                        #eef8ff 0%,
-                        rgba(238,248,255,0.85) 15%,
-                        rgba(238,248,255,0) 45%
-                      ),
-                      url("/images/home/hero.png")
-                    `,
-                    backgroundSize: "100% 100%, contain",
-                    backgroundRepeat: "no-repeat",
-                    backgroundPosition: "center top, center bottom",
-                  }}
-                />
               </motion.div>
             </Box>
-          </Container>
-        </Box>
 
-        {/* STATS */}
-        <Box sx={{ width: "100%", backgroundColor: "#fff" }}>
-          <Box
-            component={motion.div}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.7 }}
-            sx={{
-              width: "100%",
-              backgroundColor: "#eef8ff",
-              py: { xs: 2.5, sm: 3, md: 3.5 },
-            }}
-          >
-            <Container
-              maxWidth="lg"
-              sx={{ px: { xs: 2, sm: 3, md: 4 } }}
-            >
-              <Box
-                sx={{
-                  display: "grid",
-                  gridTemplateColumns: {
-                    xs: "repeat(2, 1fr)",
-                    sm: "repeat(4, 1fr)",
-                  },
-                  columnGap: { xs: 1.5, sm: 3, md: 5 },
-                  rowGap: { xs: 2.5, sm: 0 },
-                  alignItems: "center",
-                }}
-              >
-                {stats.map((stat, index) => (
-                  <motion.div
-                    key={stat.number}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{
-                      duration: 0.5,
-                      delay: index * 0.12,
-                    }}
-                    whileHover={{ y: -4 }}
-                  >
-                    <Box
-                      sx={{
-                        position: "relative",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: {
-                          xs: "center",
-                          sm: "flex-start",
-                        },
-                        gap: { xs: 0.8, sm: 1, md: 1.2 },
-                        "&:not(:last-child)::after": {
-                          content: '""',
-                          position: "absolute",
-                          right: 0,
-                          top: "50%",
-                          transform: "translateY(-50%)",
-                          width: "1px",
-                          height: "32px",
-                          backgroundColor: "#cfe3f5",
-                          display: { xs: "none", sm: "block" },
-                        },
-                      }}
-                    >
-                      <Box
-                        sx={{
-                          width: { xs: 34, sm: 34, md: 38 },
-                          height: { xs: 34, sm: 34, md: 38 },
-                          borderRadius: "50%",
-                          backgroundColor: "#e1f1ff",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          color: "#0867e8",
-                          flexShrink: 0,
-                          "& svg": {
-                            fontSize: { xs: 18, sm: 18, md: 20 },
-                          },
-                        }}
-                      >
-                        {stat.icon}
-                      </Box>
+            {/* ================= RIGHT CONTENT ================= */}
 
-                      <Box>
-                        <Typography
-                          sx={{
-                            fontSize: {
-                              xs: "18px",
-                              sm: "18px",
-                              md: "21px",
-                            },
-                            fontWeight: 800,
-                            lineHeight: 1,
-                            color: "#102542",
-                          }}
-                        >
-                          {stat.number}
-                        </Typography>
-
-                        <Typography
-                          sx={{
-                            fontSize: {
-                              xs: "10px",
-                              sm: "8px",
-                              md: "9px",
-                            },
-                            fontWeight: 600,
-                            color: "#50677d",
-                            mt: 0.4,
-                            whiteSpace: "nowrap",
-                          }}
-                        >
-                          {stat.text}
-                        </Typography>
-                      </Box>
-                    </Box>
-                  </motion.div>
-                ))}
-              </Box>
-            </Container>
-          </Box>
-
-          {/* DEVICES */}
-          <Box
-            sx={{
-              width: "100%",
-              backgroundColor: "#fff",
-              py: { xs: 4, sm: 5, md: 6 },
-            }}
-          >
-            <Container
-              maxWidth={false}
-              disableGutters
+            <Box
+              component={motion.div}
+              initial={{
+                opacity: 0,
+                y: 35,
+              }}
+              animate={{
+                opacity: 1,
+                y: 0,
+              }}
+              transition={{
+                duration: 0.9,
+                delay: 0.2,
+              }}
               sx={{
                 width: "100%",
-                px: { xs: 1.5, sm: 2, md: 3, lg: 10 },
-                boxSizing: "border-box",
+                maxWidth: "430px",
+                justifySelf: {
+                  xs: "center",
+                  lg: "end",
+                },
+
+                alignSelf: "center",
+
+                p: {
+                  xs: 2,
+                  sm: 3,
+                  md: 3.5,
+                },
+
+                borderRadius: "22px",
+                textAlign: "center",
+
+                background: "rgba(255,255,255,0.09)",
+                border: "1px solid rgba(255,255,255,0.18)",
+
+                backdropFilter: "blur(18px)",
+                WebkitBackdropFilter: "blur(18px)",
+
+                boxShadow: "0 20px 60px rgba(0,0,0,0.25)",
               }}
             >
-              <motion.div
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.7 }}
-              >
-                <Typography
-                  component="h2"
-                  sx={{
-                    textAlign: "center",
-                    fontSize: {
-                      xs: "21px",
-                      sm: "23px",
-                      md: "26px",
-                    },
-                    fontWeight: 800,
-                    color: "#102542",
-                    mb: { xs: 3, sm: 4, md: 4.5 },
-                  }}
-                >
-                  We Buy a Wide Range of Devices
-                </Typography>
-              </motion.div>
+              {/* TOP ICON */}
 
               <Box
-                component={motion.div}
-                variants={stagger}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.15 }}
                 sx={{
-                  display: "grid",
-                  gridTemplateColumns: {
-                    xs: "repeat(2, minmax(0, 1fr))",
-                    sm: "repeat(4, minmax(0, 1fr))",
-                    md: "repeat(4, minmax(0, 1fr))",
-                    lg: "repeat(8, minmax(0, 1fr))",
-                  },
-                  columnGap: {
-                    xs: "16px",
-                    sm: "20px",
-                    md: "24px",
-                    lg: "22px",
-                  },
-                  rowGap: {
-                    xs: "22px",
-                    sm: "26px",
-                    md: "30px",
-                    lg: "0px",
-                  },
-                  width: "100%",
+                  width: 65,
+                  height: 65,
+                  mx: "auto",
+                  mb: 2,
+                  borderRadius: "50%",
+
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+
+                  background: "rgba(131,255,156,0.12)",
+                  border: "1px solid rgba(131,255,156,0.25)",
                 }}
               >
-                {devices.map((device, index) => (
+                <RecyclingOutlinedIcon
+                  sx={{
+                    fontSize: 35,
+                    color: "#83ff9c",
+                  }}
+                />
+              </Box>
+
+              {/* CARD HEADING */}
+
+              <Typography
+                sx={{
+                  color: "#83ff9c",
+                  fontSize: {
+                    xs: "10px",
+                    sm: "11px",
+                  },
+                  fontWeight: 700,
+                  letterSpacing: "2.5px",
+                  mb: 1.5,
+                }}
+              >
+                SMART ELECTRONIC RECYCLING
+              </Typography>
+
+              <Typography
+                sx={{
+                  color: "#ffffff",
+                  fontSize: {
+                    xs: "25px",
+                    sm: "28px",
+                    md: "30px",
+                  },
+                  fontWeight: 700,
+                  lineHeight: 1.3,
+                  mb: 1.5,
+                }}
+              >
+                Give Electronics
+
+                <Box
+                  component="span"
+                  sx={{
+                    display: "block",
+                    color: "#83ff9c",
+                  }}
+                >
+                  A Second Life.
+                </Box>
+              </Typography>
+
+              {/* CARD DESCRIPTION */}
+
+              <Typography
+                sx={{
+                  color: "rgba(255,255,255,0.7)",
+                  fontSize: {
+                    xs: "12px",
+                    sm: "13px",
+                  },
+                  lineHeight: 1.9,
+                  maxWidth: "330px",
+                  mx: "auto",
+                  mb: 3,
+                }}
+              >
+                Your old electronics still have value. Reuse,
+                recover and recycle unwanted devices to create
+                a cleaner and more sustainable future.
+              </Typography>
+
+              {/* DIVIDER */}
+
+              <Box
+                sx={{
+                  width: "55px",
+                  height: "3px",
+                  borderRadius: "10px",
+                  background: "#83ff9c",
+                  mx: "auto",
+                  mb: 3,
+                }}
+              />
+
+              {/* STATISTICS CARDS */}
+
+              <Box
+                sx={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+                  gap: {
+                    xs: 1.2,
+                    sm: 1.5,
+                  },
+                }}
+              >
+                {[
+                  {
+                    icon: <DevicesOutlinedIcon />,
+                    number: "10K+",
+                    label: "Devices Collected",
+                  },
+                  {
+                    icon: <RecyclingOutlinedIcon />,
+                    number: "90%+",
+                    label: "Devices Reused",
+                  },
+                  {
+                    icon: <VerifiedUserOutlinedIcon />,
+                    number: "100%",
+                    label: "Secure Handling",
+                  },
+                  {
+                    icon: <EnergySavingsLeafOutlinedIcon />,
+                    number: "Green",
+                    label: "Eco Friendly",
+                  },
+                ].map((item) => (
                   <Box
                     component={motion.div}
-                    key={index}
-                    variants={fadeUp}
                     whileHover={{
-                      y: -8,
-                      scale: 1.025,
-                      transition: { duration: 0.25 },
+                      scale: 1.04,
+                      y: -4,
                     }}
+                    key={item.label}
                     sx={{
-                      display: "flex",
-                      flexDirection: "column",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      minWidth: 0,
-                      background: `
-                        linear-gradient(
-                          145deg,
-                          #f4fbff 0%,
-                          #e8f5ff 55%,
-                          #f9fcff 100%
-                        )
-                      `,
-                      border: "1px solid #d5ebfa",
-                      borderRadius: {
-                        xs: "15px",
-                        sm: "17px",
-                        md: "19px",
+                      p: {
+                        xs: 1.5,
+                        sm: 2,
                       },
-                      px: { xs: 1, sm: 1.2, md: 1.5 },
-                      py: { xs: 2, sm: 2.5, md: 3 },
-                      minHeight: {
-                        xs: "140px",
-                        sm: "160px",
-                        md: "175px",
-                      },
-                      boxSizing: "border-box",
-                      boxShadow: "0 6px 20px rgba(8,103,232,0.06)",
-                      cursor: "pointer",
-                      transition: "all 0.3s ease",
+
+                      borderRadius: "13px",
+                      background: "rgba(255,255,255,0.07)",
+                      border: "1px solid rgba(255,255,255,0.1)",
+                      transition: "0.3s",
+
                       "&:hover": {
-                        borderColor: "#b5dcf5",
-                        boxShadow: "0 14px 30px rgba(8,103,232,0.14)",
-                        background: `
-                          linear-gradient(
-                            145deg,
-                            #ffffff 0%,
-                            #eaf6ff 55%,
-                            #f4fbff 100%
-                          )
-                        `,
+                        background: "rgba(131,255,156,0.10)",
+                        borderColor: "rgba(131,255,156,0.35)",
                       },
                     }}
                   >
                     <Box
                       sx={{
-                        width: "100%",
-                        height: { xs: 70, sm: 82, md: 90 },
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        mb: { xs: 1, sm: 1.2, md: 1.5 },
+                        color: "#83ff9c",
+                        mb: 1,
+
+                        "& svg": {
+                          fontSize: {
+                            xs: 22,
+                            sm: 25,
+                          },
+                        },
                       }}
                     >
-                      <Box
-                        component="img"
-                        src={device.image}
-                        alt={
-                          typeof device.title === "string"
-                            ? device.title
-                            : "Electronic Device"
-                        }
-                        sx={{
-                          width: {
-                            xs: "58px",
-                            sm: "70px",
-                            md: "78px",
-                          },
-                          height: {
-                            xs: "58px",
-                            sm: "70px",
-                            md: "78px",
-                          },
-                          objectFit: "contain",
-                          display: "block",
-                          transition: "transform 0.35s ease",
-                        }}
-                      />
+                      {item.icon}
                     </Box>
 
                     <Typography
                       sx={{
+                        color: "#ffffff",
                         fontSize: {
-                          xs: "11px",
-                          sm: "10px",
-                          md: "11px",
+                          xs: "19px",
+                          sm: "22px",
                         },
                         fontWeight: 700,
-                        lineHeight: 1.3,
-                        color: "#102542",
-                        textAlign: "center",
-                        minHeight: {
-                          xs: "24px",
-                          sm: "27px",
-                          md: "30px",
-                        },
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        width: "100%",
                       }}
                     >
-                      {device.title}
+                      {item.number}
+                    </Typography>
+
+                    <Typography
+                      sx={{
+                        color: "rgba(255,255,255,0.65)",
+                        fontSize: {
+                          xs: "9px",
+                          sm: "10px",
+                        },
+                        mt: 0.5,
+                      }}
+                    >
+                      {item.label}
                     </Typography>
                   </Box>
                 ))}
               </Box>
-            </Container>
+
+              {/* BOTTOM CONTENT */}
+
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 1,
+                  mt: 2.5,
+                }}
+              >
+                <EnergySavingsLeafOutlinedIcon
+                  sx={{
+                    color: "#83ff9c",
+                    fontSize: 18,
+                  }}
+                />
+
+                <Typography
+                  sx={{
+                    color: "#ffffff",
+                    fontSize: {
+                      xs: "10px",
+                      sm: "11px",
+                    },
+                    fontWeight: 500,
+                  }}
+                >
+                  Building A Sustainable Future
+                </Typography>
+              </Box>
+            </Box>
           </Box>
-        </Box>
+        </Container>
       </Box>
 
+
+      {/* ================= OTHER COMPONENTS ================= */}
+      <Product />
       <WhatWeBuy />
-      <Condition />
+
+      <Weaccept />
+
       <HowItWork />
-      <About />
-      <Contact />
-    </>
+
+      <Box id="about">
+        <About />
+      </Box>
+
+      <Box id="contact">
+        <Contact />
+      </Box>
+    </Box>
   );
 };
 
